@@ -50,5 +50,23 @@ for (const b of D.bai) {
   // Bài để trống thì không được sao
   assert.strictEqual(CV.cham("", cv).rong, true);
 }
+// Song ngữ: mọi chuỗi hướng dẫn trong dữ liệu trò chơi có bản tiếng Anh (data/dich-en.js)
+require("../data/dich-en.js");
+const EN = window.NP_DICH_EN; let soDich = 0;
+function canDich(s, noi) { if (!s) return; soDich++; if (!EN[s]) loi.push("Thiếu bản tiếng Anh (" + noi + "): " + s); }
+for (const b of D.bai) {
+  const t = T[b.so]; if (!t) continue;
+  (t.troChoi || []).forEach(tc => {
+    canDich(tc.ten, "tên trò"); canDich(tc.huongDan, "hướng dẫn"); canDich(tc.nhac, "nhắc");
+    (tc.gio || []).forEach(g => canDich(g.ten, "giỏ"));
+    (tc.vong || []).forEach(v => { canDich(v.hoi, "câu hỏi vòng"); (v.lua || []).forEach(l => canDich(l.nhac, "nhắc")); });
+  });
+  const cv = t.chamViet; if (!cv) continue;
+  canDich(cv.loiDan, "lời dặn"); (cv.nguoiLon || []).forEach(x => canDich(x, "người lớn chấm"));
+  cv.tuDong.forEach(k => { canDich(k.ten, "tiêu chí"); canDich(k.thieu, "tiêu chí"); canDich(k.memNhac, "tiêu chí"); });
+  // Chấm bằng tiếng Anh cho kết quả giống hệt tiếng Việt (chỉ khác lời nhắc)
+  const a = CV.cham(cv.viDu, cv), e = CV.cham(cv.viDu, cv, { en: true, dich: s => EN[s] || s });
+  if (a.sao !== e.sao || a.soDat !== e.soDat) loi.push("Bài " + b.so + ": chấm tiếng Anh khác tiếng Việt");
+}
 if (loi.length) { console.log(loi.join("\n")); process.exit(1); }
-console.log("tro-choi: 37 bài, " + soTro + " trò, " + soVong + " vòng – đều hợp lệ; bài mẫu đều đạt 3 sao");
+console.log("tro-choi: 37 bài, " + soTro + " trò, " + soVong + " vòng – đều hợp lệ; bài mẫu đều đạt 3 sao; " + soDich + " chuỗi hướng dẫn đều có bản tiếng Anh");

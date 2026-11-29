@@ -8,25 +8,25 @@
 <meta name="theme-color" content="#FFF8EC">
 <meta name="robots" content="noimageindex">
 <link rel="stylesheet" href="https://mau.cvcec.org/v1/cvcec-chung.css">
-<link rel="stylesheet" href="css/ngu-phap.css?v=4">
+<link rel="stylesheet" href="css/ngu-phap.css?v=5">
 <script src="https://mau.cvcec.org/v1/cvcec-chung.js" defer></script>
 <script src="data/bai-hoc.js?v=3"></script>
 <script src="data/tro-choi.js?v=3"></script>
-<script src="js/chung.js?v=2"></script>
+<script src="js/chung.js?v=3"></script>
 </head>
 <body class="ttv-trang">
 
 <!-- 1. Banner -->
 <header class="ttv-canh np-dau">
   <div class="np-dau-trong">
-    <img src="https://mau.cvcec.org/assets/trau-flag.png" alt="Trâu Con vẫy cờ">
+    <img src="https://mau.cvcec.org/assets/trau-flag.png" alt="Trâu Con vẫy cờ" id="anh-dau">
     <div class="np-dau-chu">
-      <span class="np-nhan">Nâng cao · Tiếng Việt xếp hình thế nào?</span>
-      <h1 class="ttv-tieu-de">Ngữ pháp tiếng Việt</h1>
-      <p class="np-phu">Từ tiếng, từ, cụm từ đến câu và lời nói hằng ngày</p>
+      <span class="np-nhan"><span class="np-chi-vi">Nâng cao · Tiếng Việt xếp hình thế nào?</span><span class="np-chi-en" lang="en">Advanced · How does Vietnamese fit together?</span></span>
+      <h1 class="ttv-tieu-de"><span class="np-chi-vi">Ngữ pháp tiếng Việt</span><span class="np-chi-en" lang="en">Vietnamese Grammar</span></h1>
+      <p class="np-phu"><span class="np-chi-vi">Từ tiếng, từ, cụm từ đến câu và lời nói hằng ngày</span><span class="np-chi-en" lang="en">From syllables and words to phrases, sentences and everyday talk</span></p>
       <div class="np-nut-hang">
         <a class="ttv-nut" id="nut-bat-dau" href="bai.html#bai-1">Bắt đầu Bài 1</a>
-        <a class="ttv-nut-phu" href="#ds-bai">Chọn bài học</a>
+        <a class="ttv-nut-phu" href="#ds-bai"><span class="np-chi-vi">Chọn bài học</span><span class="np-chi-en" lang="en">Choose a lesson</span></a>
       </div>
     </div>
   </div>
@@ -41,16 +41,16 @@
       <img src="https://mau.cvcec.org/assets/trau-wave.png" alt="">
       <div>
         <div class="np-the-dau">
-          <h2 id="t-chao">Chào các bạn! Mình là Trâu Con.</h2>
+          <h2 id="t-chao"><span class="np-chi-vi">Chào các bạn! Mình là Trâu Con.</span><span class="np-chi-en" lang="en">Hello, everyone! I’m Trâu Con.</span></h2>
           <button class="ttv-nut-en np-en" type="button" id="nut-en" aria-expanded="false" aria-controls="en-chao" lang="en">English</button>
         </div>
         <p class="np-giai-en" id="en-chao" lang="en">Vietnamese Grammar is an advanced corner for children who can already read short sentences. In 37 short lessons, learners discover how Vietnamese builds words, phrases and sentences – through word order and small helper words, not by changing word endings – and how to speak clearly and politely to different people. Every lesson has 5 steps: Warm-up, Discover, Games, Practise and Apply – and Trâu Con checks your writing.</p>
-        <p>Các bạn có biết vì sao <b>“Bà gọi cháu”</b> và <b>“Cháu gọi bà”</b> chỉ đổi chỗ hai tiếng mà nghĩa khác hẳn không? Ở góc Ngữ pháp, mình cùng các bạn tìm hiểu cách tiếng Việt ghép <b>tiếng</b> thành <b>từ</b>, từ thành <b>cụm từ</b>, cụm từ thành <b>câu</b>, và cách nói sao cho người nghe hiểu đúng ý mình nhé!</p>
-        <ul class="np-so-lieu" aria-label="Góc học có">
-          <li><b>37</b>bài học</li>
-          <li><b>3</b>phần</li>
-          <li><b>8</b>chủ đề</li>
-          <li><b>5</b>bước, 5 sao mỗi bài</li>
+        <p class="np-chi-vi">Các bạn có biết vì sao <b>“Bà gọi cháu”</b> và <b>“Cháu gọi bà”</b> chỉ đổi chỗ hai tiếng mà nghĩa khác hẳn không? Ở góc Ngữ pháp, mình cùng các bạn tìm hiểu cách tiếng Việt ghép <b>tiếng</b> thành <b>từ</b>, từ thành <b>cụm từ</b>, cụm từ thành <b>câu</b>, và cách nói sao cho người nghe hiểu đúng ý mình nhé!</p>
+        <ul class="np-so-lieu" id="so-lieu" aria-label="Góc học có">
+          <li><b>37</b><span class="np-chi-vi">bài học</span><span class="np-chi-en" lang="en">lessons</span></li>
+          <li><b>3</b><span class="np-chi-vi">phần</span><span class="np-chi-en" lang="en">parts</span></li>
+          <li><b>8</b><span class="np-chi-vi">chủ đề</span><span class="np-chi-en" lang="en">topics</span></li>
+          <li><b>5</b><span class="np-chi-vi">bước, 5 sao mỗi bài</span><span class="np-chi-en" lang="en">steps, 5 stars per lesson</span></li>
         </ul>
       </div>
     </div>
@@ -58,8 +58,9 @@
 
   <!-- 3. Mục tiêu học tập -->
   <details class="np-khoi" id="muc-tieu" open>
-    <summary><span class="np-khoi-ten"><span aria-hidden="true" data-ttv-bt="muc-tieu"></span> Mục tiêu học tập</span><span class="np-them" aria-hidden="true"></span></summary>
+    <summary><span class="np-khoi-ten"><span aria-hidden="true" data-ttv-bt="muc-tieu"></span> <span class="np-chi-vi">Mục tiêu học tập</span><span class="np-chi-en" lang="en">Learning goals</span></span><span class="np-them" aria-hidden="true"></span></summary>
     <div class="np-khoi-ruot">
+    <div class="np-chi-vi">
       <h3>Góc học này dành cho ai?</h3>
       <p>Dành cho các bạn <b>đã đọc được câu ngắn</b> bằng tiếng Việt và muốn nói, viết chắc tay hơn. Bạn nào mới bắt đầu thì học <a href="https://vietclass.cvcec.org/#baihoc" target="_top">Tiếng Việt cơ bản</a> (Bài 1–80) trước nhé.</p>
       <h3>Góc học giúp các bạn</h3>
@@ -71,12 +72,26 @@
         <li><span aria-hidden="true" data-ttv-bt="dung"></span><span><b>Gọi tên các khái niệm ngữ pháp cơ bản</b> bằng tiếng Việt (danh từ, động từ, chủ ngữ, vị ngữ, câu ghép…) để học tiếp ở các lớp cao hơn.</span></li>
       </ul>
     </div>
+    <div class="np-chi-en" lang="en">
+      <h3>Who is this corner for?</h3>
+      <p>For learners who <b>can already read short sentences</b> in Vietnamese and want to speak and write with more confidence. If you are just starting, learn <a href="https://vietclass.cvcec.org/#baihoc" target="_top">Basic Vietnamese</a> (Lessons 1–80) first.</p>
+      <h3>This corner helps you</h3>
+      <ul class="np-ds-bieu">
+        <li><span aria-hidden="true" data-ttv-bt="dung"></span><span><b>Understand how Vietnamese “fits together”</b>: syllable → word → phrase → sentence. Vietnamese words never change form (“<i lang="vi">một quyển sách</i>”, “<i lang="vi">hai quyển sách</i>”); grammar lives in <b>word order</b>, in <b>small helper words</b> such as <i lang="vi">đang, sẽ, các, những</i>, and in <b>intonation</b>.</span></li>
+        <li><span aria-hidden="true" data-ttv-bt="dung"></span><span><b>Say and write sentences that are correct, clear and complete</b>; link ideas with <i lang="vi">và, nhưng, vì, nếu</i>…</span></li>
+        <li><span aria-hidden="true" data-ttv-bt="dung"></span><span><b>Speak in a way that suits the listener</b>: address grandparents, parents, teachers and friends correctly; speak politely and ask for help courteously.</span></li>
+        <li><span aria-hidden="true" data-ttv-bt="dung"></span><span><b>Understand what others mean</b> in conversation: what is said, what is implied, and how to check when you are not sure.</span></li>
+        <li><span aria-hidden="true" data-ttv-bt="dung"></span><span><b>Name basic grammar ideas</b> in Vietnamese (<i lang="vi">danh từ, động từ, chủ ngữ, vị ngữ, câu ghép</i>…) so you can keep learning at higher levels.</span></li>
+      </ul>
+    </div>
+    </div>
   </details>
 
   <!-- 4. Học xong, các bạn có thể -->
   <details class="np-khoi" id="hoc-xong" open>
-    <summary><span class="np-khoi-ten"><span aria-hidden="true" data-ttv-bt="cup"></span> Học xong, các bạn có thể</span><span class="np-them" aria-hidden="true"></span></summary>
+    <summary><span class="np-khoi-ten"><span aria-hidden="true" data-ttv-bt="cup"></span> <span class="np-chi-vi">Học xong, các bạn có thể</span><span class="np-chi-en" lang="en">After this corner, you can</span></span><span class="np-them" aria-hidden="true"></span></summary>
     <div class="np-khoi-ruot">
+    <div class="np-chi-vi">
       <div class="np-dat">
         <section>
           <h3>Tập 1</h3>
@@ -113,15 +128,54 @@
       </div>
       <div class="np-dich"><span aria-hidden="true" data-ttv-bt="noi"></span><p><b>Cuối Tập 2 (Bài 34)</b>, các bạn tự soạn được một cuộc gọi 5–6 lượt lời với ông bà, có câu kể, câu hỏi, câu ghép và câu phủ định.</p></div>
     </div>
+    <div class="np-chi-en" lang="en">
+      <div class="np-dat">
+        <section>
+          <h3>Part 1</h3>
+          <p class="np-dat-phu">Words and word classes · Lessons 1–16</p>
+          <ul>
+            <li>Explain why <b>changing word order changes the meaning</b> (“<i lang="vi">Bà gọi cháu</i>” – “<i lang="vi">Cháu gọi bà</i>”).</li>
+            <li>Tell apart <b>syllables, words, phrases and sentences</b>; recognise simple, compound, reduplicative and borrowed words.</li>
+            <li>Use <b>reduplicative words</b> for vivid description: <i lang="vi">mưa rơi tí tách</i>, <i lang="vi">đèn lung linh</i>.</li>
+            <li>Recognise <b>nouns, verbs, adjectives, numbers and pronouns</b>; use the right classifier: <i lang="vi">ba quyển vở</i>, <i lang="vi">hai con mèo</i>.</li>
+            <li>Use <i lang="vi">đang, sẽ, chưa</i> to talk about time, and <i lang="vi">rất, hơi</i> to show degree.</li>
+            <li>Link ideas with <i lang="vi">và, nhưng, hoặc, vì, nếu, tuy</i>; use <i lang="vi">ạ, nhé</i> to sound polite or friendly.</li>
+          </ul>
+        </section>
+        <section>
+          <h3>Part 2</h3>
+          <p class="np-dat-phu">Phrases and sentences · Lessons 17–34</p>
+          <ul>
+            <li><b>Expand a word into a phrase</b> to say more: <i lang="vi">đọc</i> → <i lang="vi">đang đọc truyện cho em</i>; <i lang="vi">lạnh</i> → <i lang="vi">lạnh hơn hôm qua</i>.</li>
+            <li>Find the <b>subject and predicate</b>; add time and place to a sentence.</li>
+            <li>Understand and use <b>passive, shortened and special sentences</b> at the right moment.</li>
+            <li>Write <b>compound sentences</b> with <i lang="vi">nếu … thì …</i>, <i lang="vi">vì … nên …</i>, keeping the clauses correctly related.</li>
+            <li>Know when to use <b>statements, questions, requests and exclamations</b>; tell <i lang="vi">không</i> and <i lang="vi">chưa</i> apart.</li>
+          </ul>
+        </section>
+        <section>
+          <h3>Extra part</h3>
+          <p class="np-dat-phu">Understanding conversation · Lessons 35–37</p>
+          <ul>
+            <li>Hear what a sentence <b>says for certain</b> and what it <b>leaves open</b>.</li>
+            <li><b>Guess what the speaker means</b> from the situation (“<i lang="vi">Ở đây lạnh quá!</i>”) and <b>check</b> when you are not sure.</li>
+            <li>Keep the same message but <b>change forms of address and how you ask</b> to suit friends, teachers or grandparents.</li>
+          </ul>
+        </section>
+      </div>
+      <div class="np-dich"><span aria-hidden="true" data-ttv-bt="noi"></span><p><b>By the end of Part 2 (Lesson 34)</b>, you can write a 5–6-turn phone call with your grandparents, including statements, questions, compound sentences and a negative sentence.</p></div>
+    </div>
+    </div>
   </details>
 
   <!-- 5. Tổng quan nội dung -->
   <details class="np-khoi" id="tong-quan" open>
-    <summary><span class="np-khoi-ten"><span aria-hidden="true" data-ttv-bt="sach"></span> Tổng quan nội dung</span><span class="np-them" aria-hidden="true"></span></summary>
+    <summary><span class="np-khoi-ten"><span aria-hidden="true" data-ttv-bt="sach"></span> <span class="np-chi-vi">Tổng quan nội dung</span><span class="np-chi-en" lang="en">Course overview</span></span><span class="np-them" aria-hidden="true"></span></summary>
     <div class="np-khoi-ruot">
-      <h3>37 bài, chia thành 3 phần và 8 chủ đề</h3>
+      <h3><span class="np-chi-vi">37 bài, chia thành 3 phần và 8 chủ đề</span><span class="np-chi-en" lang="en">37 lessons in 3 parts and 8 topics</span></h3>
       <div class="np-phan-tq" id="tq-phan"></div>
-      <h3>Mỗi bài học có 5 bước</h3>
+      <h3><span class="np-chi-vi">Mỗi bài học có 5 bước</span><span class="np-chi-en" lang="en">Each lesson has 5 steps</span></h3>
+      <div class="np-chi-vi">
       <ol class="np-buoc-tq">
         <li><span class="bieu" aria-hidden="true" data-ttv-bt="mam"></span><b>Khởi động</b><small>Một câu hỏi vui và bức tranh để bắt đầu nghĩ</small></li>
         <li><span class="bieu" aria-hidden="true" data-ttv-bt="kinh-lup"></span><b>Khám phá</b><small>4 thẻ ví dụ, mỗi thẻ một điều mới</small></li>
@@ -131,13 +185,26 @@
         <li class="sao"><span class="bieu" aria-hidden="true" data-ttv-bt="sao"></span><b>Nhận sao</b><small>Xong mỗi bước được 1 sao, đủ 5 sao là xong bài</small></li>
       </ol>
       <p>Ví dụ trong bài gần gũi với các bạn nhỏ người Việt ở nước ngoài: gọi video với ông bà, tuyết rơi ngoài cửa sổ, mâm cơm gia đình, đêm Trung thu…</p>
+      </div>
+      <div class="np-chi-en" lang="en">
+      <ol class="np-buoc-tq">
+        <li><span class="bieu" aria-hidden="true" data-ttv-bt="mam"></span><b>Warm-up</b><small>A fun question and a picture to get you thinking</small></li>
+        <li><span class="bieu" aria-hidden="true" data-ttv-bt="kinh-lup"></span><b>Discover</b><small>4 example cards, each with something new</small></li>
+        <li><span class="bieu" aria-hidden="true" data-ttv-bt="tro-choi"></span><b>Games</b><small>Pick a picture, order cards, tap words, sort into baskets</small></li>
+        <li><span class="bieu" aria-hidden="true" data-ttv-bt="but"></span><b>Practise</b><small>3 questions: answer, then compare with the hint</small></li>
+        <li><span class="bieu" aria-hidden="true" data-ttv-bt="noi"></span><b>Apply</b><small>Write about your own life; Trâu Con checks it</small></li>
+        <li class="sao"><span class="bieu" aria-hidden="true" data-ttv-bt="sao"></span><b>Earn stars</b><small>1 star for each step; 5 stars completes the lesson</small></li>
+      </ol>
+      <p>Examples are close to the lives of Vietnamese families abroad: video calls with grandparents, snow outside the window, family meals, the Mid-Autumn Festival…</p>
+      </div>
     </div>
   </details>
 
   <!-- 6. Hướng dẫn cho cha mẹ & thầy cô -->
   <details class="np-khoi" id="huong-dan" open>
-    <summary><span class="np-khoi-ten"><span aria-hidden="true" data-ttv-bt="la-ban"></span> Hướng dẫn cho cha mẹ &amp; thầy cô</span><span class="np-them" aria-hidden="true"></span></summary>
+    <summary><span class="np-khoi-ten"><span aria-hidden="true" data-ttv-bt="la-ban"></span> <span class="np-chi-vi">Hướng dẫn cho cha mẹ &amp; thầy cô</span><span class="np-chi-en" lang="en">Guide for parents &amp; teachers</span></span><span class="np-them" aria-hidden="true"></span></summary>
     <div class="np-khoi-ruot">
+    <div class="np-chi-vi">
       <div class="np-hd">
         <section>
           <h3>Mỗi buổi học</h3>
@@ -178,14 +245,57 @@
       </div>
       <p class="np-meo"><span aria-hidden="true" data-ttv-bt="goi-y"></span><span>Bé chưa đọc thông câu ngắn? Hãy cho bé học <a href="https://vietclass.cvcec.org/#baihoc" target="_top">Tiếng Việt cơ bản</a> trước, rồi quay lại góc Ngữ pháp.</span></p>
     </div>
+    <div class="np-chi-en" lang="en">
+      <div class="np-hd">
+        <section>
+          <h3>Each session</h3>
+          <ol>
+            <li><b>One lesson at a time</b>, about 25–35 minutes. If it feels long, split it in two: Warm-up and Discover one day, Practise and Apply the next.</li>
+            <li><b>Two lessons a week</b> works well: Part 1 takes about 2 months, the whole corner about 4–5 months.</li>
+            <li><b>Follow the lesson order</b>: each lesson builds on the ones before.</li>
+            <li><b>Do all 5 steps – don’t skip Apply</b>: this is where learners use what they just learned to talk about their own life.</li>
+          </ol>
+        </section>
+        <section>
+          <h3>Learning together</h3>
+          <ul>
+            <li><b>Speak first, write later.</b> If listening and speaking are stronger than reading and writing, let the learner answer aloud first, then type or write.</li>
+            <li><b>Answers are only suggestions.</b> For open questions, a different wording with the right meaning is still correct. Ask: “Why did you choose to say it this way?”</li>
+            <li><b>No need to memorise definitions.</b> Terms like “<i lang="vi">danh từ</i>” (noun) or “<i lang="vi">chủ ngữ</i>” (subject) help name things; using them correctly in sentences matters more.</li>
+            <li><b>Bring lessons into daily life</b>: text messages, video calls with grandparents, stories from school and home.</li>
+            <li><b>Use your family’s own forms of address</b>: some families say “<i lang="vi">cháu</i>”, others “<i lang="vi">con</i>” to grandparents. Remind the learner of the forms your family uses.</li>
+          </ul>
+        </section>
+        <section>
+          <h3>For teachers</h3>
+          <ul>
+            <li>The original lessons were written for a <b>35–45-minute online class</b>: Warm-up 5 minutes, 4 Discover cards (4–5 minutes each), Practise 7 minutes, review 4 minutes, Apply 5–8 minutes.</li>
+            <li>Each step has a <b>“Tips for parents &amp; teachers”</b> button with ways to lead in, open questions and extension ideas (in Vietnamese).</li>
+            <li>You can project the lesson page while teaching and have students answer aloud or in the chat; Apply works well as homework.</li>
+          </ul>
+        </section>
+        <section>
+          <h3>Stars and data</h3>
+          <ul>
+            <li>Each lesson has <b>5 stars</b>: finish Warm-up, see all 4 Discover cards, finish the games, self-check all 3 Practise questions, and complete Apply.</li>
+            <li><b>Trâu Con checks the writing</b> in Apply: it checks the number of sentences, capital letters, end punctuation and the required words, and points out which sentence needs fixing. Meaning and spelling are for a parent or teacher to read and tick.</li>
+            <li>Stars are saved on the device you are using. What learners type in the answer boxes is <b>not saved</b> and is not sent anywhere.</li>
+            <li>Learners can redo a lesson at any time; stars already earned are kept.</li>
+          </ul>
+        </section>
+      </div>
+      <p class="np-meo"><span aria-hidden="true" data-ttv-bt="goi-y"></span><span>Can’t read short sentences fluently yet? Start with <a href="https://vietclass.cvcec.org/#baihoc" target="_top">Basic Vietnamese</a>, then come back to the Grammar corner.</span></p>
+    </div>
+    </div>
   </details>
 
   <!-- 7. Danh sách bài học -->
-  <h2 class="np-ds-tieu-de" id="ds-bai">Danh sách bài học</h2>
+  <h2 class="np-ds-tieu-de" id="ds-bai"><span class="np-chi-vi">Danh sách bài học</span><span class="np-chi-en" lang="en">Lessons</span></h2>
   <div class="np-chon-phan" id="chon-phan" role="group" aria-label="Chọn phần"></div>
   <div class="np-ds-chuong" id="ds-chuong"></div>
 
-  <p class="np-nguon"><b>Tài liệu tham khảo.</b> Bài học soạn theo hệ thống của các giáo trình: Diệp Quang Ban (chủ biên), Hoàng Văn Thung, <i>Ngữ pháp tiếng Việt</i>, Tập 1, NXB Giáo dục Việt Nam, 2016; Diệp Quang Ban, <i>Ngữ pháp tiếng Việt</i>, Tập 2, NXB Giáo dục, 1996; Diệp Quang Ban, <i>Ngữ pháp Việt Nam</i>, NXB Giáo dục Việt Nam, 2009. Ví dụ, bài tập và tranh minh hoạ được biên soạn riêng cho lớp học.</p>
+  <p class="np-nguon np-chi-en" lang="en"><b>References.</b> The lessons follow the framework of these textbooks (in Vietnamese): Diệp Quang Ban (ed.), Hoàng Văn Thung, <i lang="vi">Ngữ pháp tiếng Việt</i>, Vol. 1, NXB Giáo dục Việt Nam, 2016; Diệp Quang Ban, <i lang="vi">Ngữ pháp tiếng Việt</i>, Vol. 2, NXB Giáo dục, 1996; Diệp Quang Ban, <i lang="vi">Ngữ pháp Việt Nam</i>, NXB Giáo dục Việt Nam, 2009. Examples, exercises and illustrations were written specially for this class.</p>
+  <p class="np-nguon np-chi-vi"><b>Tài liệu tham khảo.</b> Bài học soạn theo hệ thống của các giáo trình: Diệp Quang Ban (chủ biên), Hoàng Văn Thung, <i>Ngữ pháp tiếng Việt</i>, Tập 1, NXB Giáo dục Việt Nam, 2016; Diệp Quang Ban, <i>Ngữ pháp tiếng Việt</i>, Tập 2, NXB Giáo dục, 1996; Diệp Quang Ban, <i>Ngữ pháp Việt Nam</i>, NXB Giáo dục Việt Nam, 2009. Ví dụ, bài tập và tranh minh hoạ được biên soạn riêng cho lớp học.</p>
 </div>
 </main>
 
@@ -194,29 +304,42 @@
 <script>
 (function () {
   "use strict";
-  var D = window.NGU_PHAP, tao = NP.tao;
+  var D = window.NGU_PHAP, tao = NP.tao, t = NP.t;
+  function viEl(el) { if (NP.en()) el.lang = "vi"; return el; }
 
-  // Nút EN của lời chào
+  // Nút EN của lời chào (chế độ tiếng Việt). Ở chế độ English, đoạn tiếng Anh hiện sẵn (CSS).
   document.getElementById("nut-en").addEventListener("click", function () {
     var p = document.getElementById("en-chao"), mo = !p.classList.contains("mo");
     p.classList.toggle("mo", mo); this.setAttribute("aria-expanded", mo ? "true" : "false");
   });
 
+  // Chuỗi giao diện nằm trong thuộc tính (aria-label, alt)
+  function veThuocTinh() {
+    document.title = t("Ngữ pháp tiếng Việt – Trường Tiếng Việt Của Em", "Vietnamese Grammar – Trường Tiếng Việt Của Em");
+    document.getElementById("anh-dau").alt = t("Trâu Con vẫy cờ", "Trâu Con waving a flag");
+    document.getElementById("so-lieu").setAttribute("aria-label", t("Góc học có", "This corner has"));
+    document.getElementById("chon-phan").setAttribute("aria-label", t("Chọn phần", "Choose a part"));
+  }
+  function khoangBai(tu, den) { return tu === den ? t("Bài ", "Lesson ") + tu : t("Bài ", "Lessons ") + tu + "–" + den; }
+
   // Tổng quan: phần và chủ đề
-  var tq = document.getElementById("tq-phan");
-  D.phan.forEach(function (p) {
-    var o = tao("div"), h = tao("h4", null, p.ten + " · " + p.phu);
-    h.appendChild(tao("small", null, "Bài " + p.tu + "–" + p.den));
-    o.appendChild(h);
-    var hang = tao("div", "np-chip-hang");
-    D.chuong.filter(function (c) { return c.phan === p.so; }).forEach(function (c) {
-      var chip = tao("span", "np-chip");
-      chip.appendChild(tao("b", null, c.ten));
-      chip.appendChild(tao("small", null, c.tu === c.den ? "Bài " + c.tu : "Bài " + c.tu + "–" + c.den + " · " + (c.den - c.tu + 1) + " bài"));
-      hang.appendChild(chip);
+  function veTongQuan() {
+    var tq = document.getElementById("tq-phan"); tq.textContent = "";
+    D.phan.forEach(function (p) {
+      var o = tao("div"), h = tao("h4", null, NP.en() ? p.en : p.ten + " · " + p.phu);
+      h.appendChild(tao("small", null, khoangBai(p.tu, p.den)));
+      o.appendChild(h);
+      var hang = tao("div", "np-chip-hang");
+      D.chuong.filter(function (c) { return c.phan === p.so; }).forEach(function (c) {
+        var chip = tao("span", "np-chip");
+        chip.appendChild(tao("b", null, NP.en() ? c.en : c.ten));
+        var n = c.den - c.tu + 1;
+        chip.appendChild(tao("small", null, c.tu === c.den ? khoangBai(c.tu, c.den) : khoangBai(c.tu, c.den) + " · " + n + t(" bài", " lessons")));
+        hang.appendChild(chip);
+      });
+      o.appendChild(hang); tq.appendChild(o);
     });
-    o.appendChild(hang); tq.appendChild(o);
-  });
+  }
 
   // Chế độ học do cổng báo: "thu" (khách học thử Bài 1), "hoc" (đã đăng nhập), null (chưa biết)
   function cheDo() { return (window.TTV && TTV.cheDoHoc) ? TTV.cheDoHoc() : null; }
@@ -225,41 +348,55 @@
   // Danh sách bài theo phần
   var phanHien = 1;
   var nutPhan = document.getElementById("chon-phan");
-  D.phan.forEach(function (p) {
-    var b = tao("button"); b.type = "button"; b.dataset.phan = p.so;
-    b.appendChild(tao("b", null, p.ten)); b.appendChild(tao("small", null, p.phu + " · Bài " + p.tu + "–" + p.den));
-    b.addEventListener("click", function () { phanHien = p.so; veDanhSach(); });
-    nutPhan.appendChild(b);
-  });
+  function veNutPhan() {
+    nutPhan.textContent = "";
+    D.phan.forEach(function (p) {
+      var b = tao("button"); b.type = "button"; b.dataset.phan = p.so;
+      if (NP.en()) {
+        var ten = p.en.split(" · ");
+        b.appendChild(tao("b", null, ten[0])); b.appendChild(tao("small", null, (ten[1] || "") + " · " + khoangBai(p.tu, p.den)));
+      } else { b.appendChild(tao("b", null, p.ten)); b.appendChild(tao("small", null, p.phu + " · Bài " + p.tu + "–" + p.den)); }
+      b.addEventListener("click", function () { phanHien = p.so; veDanhSach(); });
+      nutPhan.appendChild(b);
+    });
+  }
 
   function veDanhSach() {
-    var thu = cheDo() === "thu";
+    var thu = cheDo() === "thu", en = NP.en();
     nutPhan.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String(+b.dataset.phan === phanHien)); });
     var ds = document.getElementById("ds-chuong"); ds.textContent = "";
-    D.chuong.filter(function (c) { return c.phan === phanHien; }).forEach(function (c, i) {
-      var khoi = tao("section", "np-chuong"); khoi.setAttribute("aria-label", c.ten);
+    D.chuong.filter(function (c) { return c.phan === phanHien; }).forEach(function (c) {
+      var khoi = tao("section", "np-chuong"); khoi.setAttribute("aria-label", en ? c.en : c.ten);
       var dau = tao("div", "np-chuong-dau");
       var im = tao("img"); im.src = "assets/tranh/" + c.anh + ".jpg"; im.alt = ""; im.loading = "lazy"; dau.appendChild(im);
       var chu = tao("div");
       var stt = D.chuong.indexOf(c) + 1;
-      chu.appendChild(tao("p", "nho", "Chủ đề " + stt + " · " + (c.tu === c.den ? "Bài " + c.tu : "Bài " + c.tu + "–" + c.den)));
-      chu.appendChild(tao("h3", null, c.ten));
-      var en = tao("p", "en", c.en); en.lang = "en"; chu.appendChild(en);
+      chu.appendChild(tao("p", "nho", t("Chủ đề ", "Topic ") + stt + " · " + khoangBai(c.tu, c.den)));
+      if (en) {
+        chu.appendChild(tao("h3", null, c.en));
+        chu.appendChild(viEl(tao("p", "en", c.ten)));
+      } else {
+        chu.appendChild(tao("h3", null, c.ten));
+        var pe = tao("p", "en", c.en); pe.lang = "en"; chu.appendChild(pe);
+      }
       dau.appendChild(chu); khoi.appendChild(dau);
       var ol = tao("ol", "np-ds-bai");
       D.bai.filter(function (b) { return b.chuong === c.id; }).forEach(function (b) {
         var li = tao("li"), a = tao("a", "np-the-bai");
         var khoaThu = thu && b.so !== 1;
         if (khoaThu) { a.href = duongDangNhap(); a.target = "_top"; } else a.href = "bai.html#bai-" + b.so;
-        var d = tao("span", "dau"); d.appendChild(tao("span", "so", String(b.so))); d.appendChild(tao("span", "ten", b.ten)); a.appendChild(d);
-        a.appendChild(tao("span", "hoi", b.cauHoi));
+        var d = tao("span", "dau"); d.appendChild(tao("span", "so", String(b.so)));
+        // English: tên bài tiếng Anh, kèm tên tiếng Việt nhỏ; câu hỏi khởi động là câu chữ bài học nên giữ tiếng Việt
+        d.appendChild(tao("span", "ten", en && b.en ? b.en.ten : b.ten)); a.appendChild(d);
+        if (en && b.en) a.appendChild(viEl(tao("span", "ten-vi", b.ten)));
+        a.appendChild(viEl(tao("span", "hoi", b.cauHoi)));
         var tt = tao("span", "tt"), n = NP.soSao(b.so);
-        if (khoaThu) tt.textContent = "Đăng nhập để học";
+        if (khoaThu) tt.textContent = t("Đăng nhập để học", "Sign in to learn");
         else {
-          if (thu && b.so === 1) tt.appendChild(tao("span", "nhan-thu", "Học thử"));
+          if (thu && b.so === 1) tt.appendChild(tao("span", "nhan-thu", t("Học thử", "Free trial")));
           var tong = NP.tongSao(b.so);
-          tt.appendChild(tao("span", "np-sao-nho", "★★★★★".slice(0, n)));
-          tt.appendChild(tao("span", null, n === tong ? "Đã xong" : n ? n + "/" + tong + " sao" : "Bắt đầu học"));
+          var sao = tao("span", "np-sao-nho", "★★★★★".slice(0, n)); sao.setAttribute("aria-hidden", "true"); tt.appendChild(sao);
+          tt.appendChild(tao("span", null, n === tong ? t("Đã xong", "Completed") : n ? n + "/" + tong + t(" sao", " stars") : t("Bắt đầu học", "Start")));
         }
         if (n === NP.tongSao(b.so)) a.classList.add("xong");
         a.appendChild(tt); li.appendChild(a); ol.appendChild(li);
@@ -269,19 +406,24 @@
   }
   document.addEventListener("ttv-che-do", veDanhSach);
 
-  // Đang học dở: nút "Bắt đầu" dẫn tới bài đầu tiên chưa đủ 4 sao
-  (function () {
+  // Đang học dở: nút "Bắt đầu" dẫn tới bài đầu tiên chưa đủ sao
+  function veNutBatDau() {
+    var n = document.getElementById("nut-bat-dau");
     var tiep = D.bai.filter(function (b) { return NP.soSao(b.so) < NP.tongSao(b.so); })[0];
     var coHoc = D.bai.some(function (b) { return NP.soSao(b.so) > 0; });
-    if (coHoc && tiep) { var n = document.getElementById("nut-bat-dau"); n.href = "bai.html#bai-" + tiep.so; n.textContent = "Học tiếp Bài " + tiep.so; }
-  })();
+    if (coHoc && tiep) { n.href = "bai.html#bai-" + tiep.so; n.textContent = t("Học tiếp Bài ", "Continue Lesson ") + tiep.so; }
+    else { n.href = "bai.html#bai-1"; n.textContent = t("Bắt đầu Bài 1", "Start Lesson 1"); }
+  }
 
-  // Điện thoại: thu gọn bốn khối giới thiệu để bé thấy danh sách bài sớm
+  function veTatCa() { NP.ganNgonNgu(); veThuocTinh(); veTongQuan(); veNutPhan(); veDanhSach(); veNutBatDau(); }
+
+  // Điện thoại: thu gọn bốn khối giới thiệu để thấy danh sách bài sớm
   if (window.matchMedia && matchMedia("(max-width: 640px)").matches) {
     document.querySelectorAll("details.np-khoi").forEach(function (d) { d.removeAttribute("open"); });
   }
   if (location.hash === "#tap-2") phanHien = 2; else if (location.hash === "#bo-sung") phanHien = 3;
-  veDanhSach();
+  veTatCa();
+  NP.theoNgonNgu(veTatCa);
 })();
 </script>
 </body>

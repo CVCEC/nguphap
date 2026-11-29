@@ -23,4 +23,13 @@ assert.strictEqual(r.rong, true);
 // "năm" không bị nhầm với "nằm"; NFD được chuẩn hoá
 r = kq("Em có hai cái bút. Bạn có năm cái bút.".normalize("NFD"));
 assert.strictEqual(r.soDat, r.tong);
+// Song ngữ: lời nhắc tiếng Anh, giữ câu trích tiếng Việt; tên tiêu chí vẫn là tiếng Việt (để ghi kết quả)
+const EN = { en: true, dich: s => s === "từ chỉ số lượng" ? "a number word" : s };
+r = CV.cham("em có một cái mũ. Mẹ có ba cái mũ.", cfg, EN);
+assert.match(r.ketQua[1].nhac, /^Sentence 1 “em có một cái mũ\.”: start the sentence with a capital letter\.$/);
+assert.strictEqual(r.ketQua[1].ten, cfg.tuDong[1].ten);
+r = CV.cham("Em có cái mũ. Mẹ có ba cái mũ.", cfg, EN);
+assert.match(r.ketQua[3].nhac, /doesn’t have a number word/);
+r = CV.cham("Em có một quyển vở.", cfg, EN);
+assert.match(r.ketQua[0].nhac, /^You have written 1 sentence\./);
 console.log("cham-viet: tất cả kiểm thử đều đạt");
