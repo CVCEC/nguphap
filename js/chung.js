@@ -22,5 +22,30 @@
   function anhBai(b) { var c = chuong(b.chuong); return "assets/tranh/" + (b.anh || (c && c.anh) || "bia-tap-1") + ".jpg"; }
   // Ảnh Trâu Con chính thức của bộ mẫu chung (không vẽ lại, không kéo méo).
   function trau(ten) { return "https://mau.cvcec.org/assets/" + ten; }
-  window.NP = { BUOC: BUOC, buocCua: buocCua, troChoi: troChoi, tongSao: tongSao, doc: doc, ghi: ghi, soSao: soSao, tao: tao, nfc: nfc, bai: bai, chuong: chuong, anhBai: anhBai, trau: trau };
+  /* Song ngữ (29-11-2026): ngôn ngữ giao diện theo bộ mẫu (TTV.ngonNgu). Mã trang chạy trước bộ mẫu (defer),
+     nên lúc đầu đọc khoá "ttv-ngon-ngu" của bộ mẫu (chỉ đọc, không ghi). Câu chữ bài học luôn là tiếng Việt. */
+  function nn() {
+    if (window.TTV && TTV.ngonNgu) return TTV.ngonNgu() === "en" ? "en" : "vi";
+    try { return localStorage.getItem("ttv-ngon-ngu") === "en" ? "en" : "vi"; } catch (e) { return "vi"; }
+  }
+  function en() { return nn() === "en"; }
+  function t(vi, eng) { return en() ? eng : vi; }
+  // Chuỗi hướng dẫn trong dữ liệu trò chơi (data/dich-en.js); thiếu bản dịch thì giữ tiếng Việt
+  function dich(s) { if (!en() || s == null) return s; var d = window.NP_DICH_EN; return (d && d[s]) || s; }
+  // Bọc nội dung tiếng Việt khi trang đang ở chế độ English
+  function vi(el) { el.lang = "vi"; return el; }
+  function ganNgonNgu() {
+    var r = document.documentElement, m = nn();
+    r.lang = m; r.setAttribute("data-np-nn", m);
+  }
+  /* Gọi ve() khi đổi ngôn ngữ (sự kiện "ttv-ngon-ngu" của bộ mẫu) và khi bộ mẫu vừa sẵn sàng mà ngôn ngữ khác lúc vẽ. */
+  function theoNgonNgu(ve) {
+    var daVe = nn();
+    function lai() { ganNgonNgu(); var m = nn(); if (m !== daVe) { daVe = m; ve(); } }
+    document.addEventListener("ttv-ngon-ngu", lai);
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { setTimeout(lai, 0); });
+    window.addEventListener("load", lai);
+  }
+  ganNgonNgu();
+  window.NP = { nn: nn, en: en, t: t, dich: dich, vi: vi, ganNgonNgu: ganNgonNgu, theoNgonNgu: theoNgonNgu, BUOC: BUOC, buocCua: buocCua, troChoi: troChoi, tongSao: tongSao, doc: doc, ghi: ghi, soSao: soSao, tao: tao, nfc: nfc, bai: bai, chuong: chuong, anhBai: anhBai, trau: trau };
 })();

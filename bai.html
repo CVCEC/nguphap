@@ -7,19 +7,20 @@
 <meta name="theme-color" content="#FFF8EC">
 <meta name="robots" content="noimageindex">
 <link rel="stylesheet" href="https://mau.cvcec.org/v1/cvcec-chung.css">
-<link rel="stylesheet" href="css/ngu-phap.css?v=4">
+<link rel="stylesheet" href="css/ngu-phap.css?v=5">
 <script src="https://mau.cvcec.org/v1/cvcec-chung.js" defer></script>
 <script src="data/bai-hoc.js?v=3"></script>
 <script src="data/tro-choi.js?v=3"></script>
-<script src="js/chung.js?v=2"></script>
-<script src="js/tro-choi.js?v=5"></script>
-<script src="js/cham-viet.js?v=2"></script>
+<script src="data/dich-en.js?v=1"></script>
+<script src="js/chung.js?v=3"></script>
+<script src="js/tro-choi.js?v=6"></script>
+<script src="js/cham-viet.js?v=3"></script>
 </head>
 <body class="ttv-trang" data-ttv-nen="don-gian">
 
 <header class="np-bai-thanh">
   <div class="np-bai-thanh-trong">
-    <a class="np-ve" href="index.html#ds-bai" aria-label="Về danh sách bài">‹ <span>Danh sách bài</span></a>
+    <a class="np-ve" id="nut-ve" href="index.html#ds-bai" aria-label="Về danh sách bài">‹ <span>Danh sách bài</span></a>
     <div class="np-bai-nhan" id="nhan-bai"></div>
     <span class="np-dem-sao" aria-live="polite"><span class="ttv-sao" aria-hidden="true"></span><span id="dem-sao">0/4</span></span>
   </div>
@@ -42,7 +43,11 @@
   "use strict";
   var D = window.NGU_PHAP, tao = NP.tao;
   // Tên bước + biểu tượng nét đơn của bộ mẫu (U2, 29-11-2026)
-  var TEN_BUOC = { khoiDong: ["mam", "Khởi động"], khamPha: ["kinh-lup", "Khám phá"], troChoi: ["tro-choi", "Trò chơi"], luyenTap: ["but", "Luyện tập"], vanDung: ["noi", "Vận dụng"] };
+  var TEN_BUOC = { khoiDong: ["mam", "Khởi động", "Warm-up"], khamPha: ["kinh-lup", "Khám phá", "Discover"], troChoi: ["tro-choi", "Trò chơi", "Games"], luyenTap: ["but", "Luyện tập", "Practise"], vanDung: ["noi", "Vận dụng", "Apply"] };
+  // Song ngữ (29-11-2026): chữ hướng dẫn theo ngôn ngữ đã chọn; câu chữ bài học giữ tiếng Việt (bọc lang="vi")
+  var t = NP.t, dich = NP.dich;
+  function tenBuoc(k) { return NP.en() ? TEN_BUOC[k][2] : TEN_BUOC[k][1]; }
+  function vi(el) { if (NP.en()) el.lang = "vi"; return el; }
   function bt(ten) { return window.TTV && TTV.bieuTuong ? TTV.bieuTuong(ten) : ""; }
   // Bộ mẫu nạp sau (defer): nếu chưa có TTV thì để data-ttv-bt, bộ mẫu tự gắn hình khi khởi động
   function oBt(lop, ten) { var s = tao("span", lop); s.setAttribute("aria-hidden", "true"); var h = bt(ten); if (h) { s.innerHTML = h; s.setAttribute("data-ttv-bt-xong", ""); } s.setAttribute("data-ttv-bt", ten); return s; }
@@ -53,7 +58,7 @@
   function nut(lop, chu, viec) { var b = tao("button", lop, chu); b.type = "button"; if (viec) b.addEventListener("click", viec); return b; }
   function trauNoi(anh, cau) {
     var o = tao("div", "np-trau"), im = tao("img"); im.src = NP.trau(anh); im.alt = ""; o.appendChild(im);
-    var bong = tao("div", "ttv-bong-thoai"); cau.forEach(function (c) { bong.appendChild(tao("p", null, c)); }); o.appendChild(bong); return o;
+    var bong = tao("div", "ttv-bong-thoai"); if (NP.en()) bong.lang = "en"; cau.forEach(function (c) { bong.appendChild(tao("p", null, c)); }); o.appendChild(bong); return o;
   }
   // Nút Nghe: phát tệp giọng chuẩn (audio/bai-N/<ten>.mp3, danh sách ở giong-ai/can-doc.tsv) qua TTV.phat.
   // Nút chỉ hiện khi tệp đã có trên trang; không truyền chữ nên không bao giờ đọc bằng giọng máy.
@@ -66,15 +71,15 @@
     var tep = "audio/bai-" + B.so + "/" + ten + ".mp3";
     var b = nut("np-nghe ttv-nut-bieu-tuong", null, function () { if (window.TTV && TTV.phat) TTV.phat({ tep: tep }); });
     b.appendChild(oBt(null, "loa"));
-    b.setAttribute("aria-label", "Nghe"); b.title = "Nghe"; b.hidden = true;
+    b.setAttribute("aria-label", t("Nghe", "Listen")); b.title = t("Nghe", "Listen"); b.hidden = true;
     coTep(tep).then(function (co) { b.hidden = !co; });
     el.appendChild(b); return el;
   }
   function goiY(cacDoan) {
     var doan = cacDoan.filter(function (x) { return x; }); if (!doan.length) return null;
     var d = tao("details", "np-goi-y"), s = tao("summary");
-    s.appendChild(oBt(null, "la-ban")); s.appendChild(tao("span", null, "Gợi ý cho cha mẹ & thầy cô")); d.appendChild(s);
-    var r = tao("div"); doan.forEach(function (x) { r.appendChild(tao("p", null, x)); }); d.appendChild(r); return d;
+    s.appendChild(oBt(null, "la-ban")); s.appendChild(tao("span", null, t("Gợi ý cho cha mẹ & thầy cô", "Tips for parents & teachers (in Vietnamese)"))); d.appendChild(s);
+    var r = vi(tao("div")); doan.forEach(function (x) { r.appendChild(tao("p", null, x)); }); d.appendChild(r); return d;
   }
   function choSao(buoc) {
     if (!luu.sao[buoc]) { luu.sao[buoc] = 1; NP.ghi(B.so, luu); }
@@ -110,8 +115,13 @@
   }
 
   function veThanh() {
-    var c = NP.chuong(B.chuong), nh = $("nhan-bai"); nh.textContent = "Bài " + B.so + " · " + B.ten;
-    nh.appendChild(tao("small", null, c ? c.ten : ""));
+    var c = NP.chuong(B.chuong), nh = $("nhan-bai");
+    nh.textContent = NP.en() ? "Lesson " + B.so + " · " + (B.en ? B.en.ten : B.ten) : "Bài " + B.so + " · " + B.ten;
+    nh.appendChild(tao("small", null, c ? (NP.en() ? c.en : c.ten) : ""));
+    var ve = $("nut-ve"); ve.setAttribute("aria-label", t("Về danh sách bài", "Back to the lesson list")); ve.querySelector("span").textContent = t("Danh sách bài", "Lessons");
+    $("buoc").setAttribute("aria-label", t("Các bước của bài", "Lesson steps"));
+    $("chuyen-bai").setAttribute("aria-label", t("Chuyển bài", "Other lessons"));
+    NP.BUOC.forEach(function (k) { $("man-" + k).setAttribute("aria-label", tenBuoc(k)); });
     $("dem-sao").textContent = NP.soSao(B.so) + "/" + NP.tongSao(B.so);
   }
   function veBuoc() {
@@ -119,17 +129,18 @@
     var ds = NP.buocCua(B.so); ol.style.gridTemplateColumns = "repeat(" + ds.length + ", minmax(0, 1fr))";
     ds.forEach(function (k) {
       var li = tao("li"), b = nut("", null, function () { moBuoc(k); });
-      b.appendChild(oBt("bieu", TEN_BUOC[k][0])); b.appendChild(tao("span", null, TEN_BUOC[k][1]));
-      if (luu.sao[k]) { var da = tao("span", "da", "★"); da.setAttribute("aria-label", "đã có sao"); b.appendChild(da); }
+      b.appendChild(oBt("bieu", TEN_BUOC[k][0])); b.appendChild(tao("span", null, tenBuoc(k)));
+      if (luu.sao[k]) { var da = tao("span", "da", "★"); da.setAttribute("aria-label", t("đã có sao", "star earned")); b.appendChild(da); }
       if (k === buocHien) b.setAttribute("aria-current", "step");
       li.appendChild(b); ol.appendChild(li);
     });
   }
-  function moBuoc(k) {
+  function moBuoc(k, giuCuon) {
     buocHien = k;
     NP.BUOC.forEach(function (x) { $("man-" + x).hidden = x !== k; });
     if (k === "troChoi") veTroChoi();
     veBuoc();
+    if (giuCuon) return;
     try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (e) { window.scrollTo(0, 0); }
   }
 
@@ -137,38 +148,39 @@
   function veKhoiDong() {
     var m = $("man-khoiDong"); m.textContent = "";
     var c = NP.chuong(B.chuong), the = tao("div", "np-the vien-goc");
-    var im = tao("img", "np-tranh"); im.src = NP.anhBai(B); im.alt = "Tranh minh hoạ của bài"; the.appendChild(im);
-    the.appendChild(tao("p", null, "")).appendChild(tao("span", "np-chip-bai", "Bài " + B.so + " · " + (c ? c.ten : "")));
-    var dau = tao("div", "np-the-dau"); dau.appendChild(nghe(tao("h1", null, B.ten), "ten"));
+    var im = tao("img", "np-tranh"); im.src = NP.anhBai(B); im.alt = t("Tranh minh hoạ của bài", "Lesson illustration"); the.appendChild(im);
+    the.appendChild(tao("p", null, "")).appendChild(tao("span", "np-chip-bai", NP.en() ? "Lesson " + B.so + " · " + (c ? c.en : "") : "Bài " + B.so + " · " + (c ? c.ten : "")));
+    var dau = tao("div", "np-the-dau"); dau.appendChild(nghe(vi(tao("h1", null, B.ten)), "ten"));
+    // English: tên và mục tiêu tiếng Anh (B.en) hiện sẵn; tiếng Việt: mở bằng nút English
     var en = tao("p", "np-giai-en"); en.lang = "en";
-    en.appendChild(tao("b", null, "Lesson " + B.so + ": " + B.en.ten + ". ")); en.appendChild(document.createTextNode("Goal: " + B.en.mucTieu));
+    en.appendChild(tao("b", null, "Lesson " + B.so + ": " + B.en.ten + ". ")); if (!NP.en()) en.appendChild(document.createTextNode("Goal: " + B.en.mucTieu));
     var ne = nut("ttv-nut-en np-en", "English", function () { var mo = !en.classList.contains("mo"); en.classList.toggle("mo", mo); ne.setAttribute("aria-expanded", String(mo)); });
     ne.lang = "en"; ne.setAttribute("aria-expanded", "false"); dau.appendChild(ne);
     the.appendChild(dau); the.appendChild(en);
     var mt = tao("div", "np-muc-tieu"); mt.appendChild(oBt(null, "muc-tieu"));
-    var p = tao("p"); p.appendChild(tao("b", null, "Mục tiêu của bài")); p.appendChild(document.createTextNode(B.mucTieu)); mt.appendChild(p);
+    var p = tao("p"); p.appendChild(tao("b", null, t("Mục tiêu của bài", "Lesson goal"))); p.appendChild(document.createTextNode(NP.en() ? B.en.mucTieu : B.mucTieu)); mt.appendChild(p);
     the.appendChild(mt);
     m.appendChild(the);
 
-    m.appendChild(trauNoi("trau-thinking.png", ["Các bạn ơi, trước khi học, mình hỏi các bạn một câu nhé:"]));
+    m.appendChild(trauNoi("trau-thinking.png", [t("Các bạn ơi, trước khi học, mình hỏi các bạn một câu nhé:", "Hello, everyone! Before we start, let me ask you a question:")]));
     var hoi = tao("div", "np-the");
-    hoi.appendChild(nghe(tao("p", "np-cau-hoi", B.cauHoi), "cau-hoi"));
-    hoi.appendChild(tao("p", "np-ghi-chu-nho", "Các bạn nghĩ một chút rồi nói to câu trả lời. Học xong bài này, mình cùng xem các bạn đoán có đúng không nhé!"));
+    hoi.appendChild(nghe(vi(tao("p", "np-cau-hoi", B.cauHoi)), "cau-hoi"));
+    hoi.appendChild(tao("p", "np-ghi-chu-nho", t("Các bạn nghĩ một chút rồi nói to câu trả lời. Học xong bài này, mình cùng xem các bạn đoán có đúng không nhé!", "Think for a moment, then say your answer out loud. After the lesson, we’ll see if your guess was right!")));
     m.appendChild(hoi);
     var gy = goiY([B.goiY.khoiDong, B.trang ? "Tham chiếu giáo trình: " + B.trang + "." : ""]); if (gy) m.appendChild(gy);
     var dh = tao("div", "np-dieu-huong");
-    var tiep = nut("ttv-nut phai", "Bắt đầu khám phá ›", function () { choSao("khoiDong"); theKP = 0; veKhamPha(); moBuoc("khamPha"); });
+    var tiep = nut("ttv-nut phai", t("Bắt đầu khám phá ›", "Start discovering ›"), function () { choSao("khoiDong"); theKP = 0; veKhamPha(); moBuoc("khamPha"); });
     dh.appendChild(tiep); m.appendChild(dh);
   }
 
   /* ---------- 2. Khám phá: 4 thẻ ---------- */
   function veViDu(k, K) {
-    var vd = tao("div", "np-vd");
+    var vd = vi(tao("div", "np-vd"));
     var soCot = k.nhip ? k.nhip.reduce(function (a, b) { return a + b; }, 0) : Math.max.apply(null, k.hang.map(function (r) { return r.length; }).concat([1]));
     var laBang = k.cot && k.cot.length > 0;
     if (laBang) {
       var dau = tao("div", "np-vd-cot"); dau.style.gridTemplateColumns = "repeat(" + soCot + ", minmax(0, 1fr))";
-      k.cot.forEach(function (t, i) { var o = tao("div", "cot", t); if (k.nhip) o.style.gridColumn = "span " + k.nhip[i]; dau.appendChild(o); });
+      k.cot.forEach(function (x, i) { var o = tao("div", "cot", x); if (k.nhip) o.style.gridColumn = "span " + k.nhip[i]; dau.appendChild(o); });
       dau.setAttribute("aria-hidden", "true"); var bocDau = tao("div", "np-vd-hang"); bocDau.appendChild(dau); vd.appendChild(bocDau);
     }
     // "dam": ô nền đậm như trên slide (trung tâm, người thực hiện…) để mắt bé tìm ngay phần chính
@@ -183,21 +195,21 @@
   function veKhamPha() {
     var m = $("man-khamPha"); m.textContent = "";
     var k = B.khamPha[theKP], the = tao("div", "np-the vien-goc");
-    var dem = tao("div", "np-the-dem"); dem.appendChild(tao("span", "np-chip-bai", "Khám phá · Thẻ " + (theKP + 1) + "/" + B.khamPha.length));
+    var dem = tao("div", "np-the-dem"); dem.appendChild(tao("span", "np-chip-bai", t("Khám phá · Thẻ ", "Discover · Card ") + (theKP + 1) + "/" + B.khamPha.length));
     var cham = tao("div", "np-cham"); cham.setAttribute("aria-hidden", "true");
     B.khamPha.forEach(function (_, i) { cham.appendChild(tao("span", i === theKP ? "dang" : i < theKP ? "da" : "")); });
     dem.appendChild(cham); the.appendChild(dem);
     var K = "kp" + (theKP + 1);
-    the.appendChild(nghe(tao("h2", null, k.ten), K + "-ten"));
+    the.appendChild(nghe(vi(tao("h2", null, k.ten)), K + "-ten"));
     the.appendChild(veViDu(k, K));
-    var g = tao("div", "np-giai"); k.giai.forEach(function (x, j) { g.appendChild(nghe(tao("p", null, x), K + "-g" + (j + 1))); }); the.appendChild(g);
+    var g = vi(tao("div", "np-giai")); k.giai.forEach(function (x, j) { g.appendChild(nghe(tao("p", null, x), K + "-g" + (j + 1))); }); the.appendChild(g);
     m.appendChild(the);
     var gy = goiY([k.goiY]); if (gy) m.appendChild(gy);
     var dh = tao("div", "np-dieu-huong");
-    if (theKP > 0) dh.appendChild(nut("ttv-nut-phu", "‹ Thẻ trước", function () { theKP--; veKhamPha(); }));
-    if (theKP < B.khamPha.length - 1) dh.appendChild(nut("ttv-nut phai", "Thẻ tiếp ›", function () { theKP++; veKhamPha(); }));
-    else if (coTroChoi()) dh.appendChild(nut("ttv-nut phai", "Sang Trò chơi ›", function () { choSao("khamPha"); moBuoc("troChoi"); }));
-    else dh.appendChild(nut("ttv-nut phai", "Sang Luyện tập ›", function () { choSao("khamPha"); moBuoc("luyenTap"); }));
+    if (theKP > 0) dh.appendChild(nut("ttv-nut-phu", t("‹ Thẻ trước", "‹ Previous card"), function () { theKP--; veKhamPha(); }));
+    if (theKP < B.khamPha.length - 1) dh.appendChild(nut("ttv-nut phai", t("Thẻ tiếp ›", "Next card ›"), function () { theKP++; veKhamPha(); }));
+    else if (coTroChoi()) dh.appendChild(nut("ttv-nut phai", t("Sang Trò chơi ›", "On to Games ›"), function () { choSao("khamPha"); moBuoc("troChoi"); }));
+    else dh.appendChild(nut("ttv-nut phai", t("Sang Luyện tập ›", "On to Practise ›"), function () { choSao("khamPha"); moBuoc("luyenTap"); }));
     m.appendChild(dh);
   }
 
@@ -206,29 +218,31 @@
   function veTroChoi() {
     var m = $("man-troChoi"); m.textContent = "";
     if (!coTroChoi()) return;
-    m.appendChild(trauNoi("trau-cheer.png", ["Mình cùng chơi " + NP.troChoi(B.so).troChoi.length + " trò nhé!", "Chơi xong các bạn sẽ nhớ bài lâu hơn đấy."]));
+    var soTro = NP.troChoi(B.so).troChoi.length;
+    m.appendChild(trauNoi("trau-cheer.png", NP.en() ? ["Let’s play " + soTro + " games together!", "Playing helps you remember the lesson for longer."] : ["Mình cùng chơi " + soTro + " trò nhé!", "Chơi xong các bạn sẽ nhớ bài lâu hơn đấy."]));
     var khung = tao("div"); m.appendChild(khung);
     NPTroChoi.ve(khung, NP.troChoi(B.so).troChoi, { xong: function (hang) {
       choSao("troChoi");
-      hang.appendChild(nut("ttv-nut phai", "Sang Luyện tập ›", function () { moBuoc("luyenTap"); }));
+      hang.appendChild(nut("ttv-nut phai", t("Sang Luyện tập ›", "On to Practise ›"), function () { moBuoc("luyenTap"); }));
     }, xongTro: function (j, kq) {
       var dung = kq.dung, toiDa = Math.max(1, kq.dung + kq.sai);   // không nâng điểm (29-11-2026)
       ghiKetQua("tro-" + (j + 1), dung, toiDa, saoTheoTiLe(dung, toiDa), kq.giay, kq.cau);
     } });
-    var gy = goiY(["Trò chơi giúp bé luyện lại điều vừa khám phá. Nếu bé chọn sai, hãy hỏi: “Con nhìn xem từ nào đứng đầu câu?” rồi để bé tự thử lại. Bé có thể chơi lại nhiều lần."]);
-    if (gy) m.appendChild(gy);
+    var gy = goiY([t("Trò chơi giúp bé luyện lại điều vừa khám phá. Nếu bé chọn sai, hãy hỏi: “Con nhìn xem từ nào đứng đầu câu?” rồi để bé tự thử lại. Bé có thể chơi lại nhiều lần.",
+      "The games help learners practise what they just discovered. After a wrong choice, ask a guiding question (for example, which word comes first in the sentence?) and let them try again. Games can be replayed as often as you like.")]);
+    if (gy) { if (NP.en()) gy.lastChild.lang = "en"; m.appendChild(gy); }
   }
 
   /* ---------- 3. Luyện tập: tự trả lời, đối chiếu gợi ý ---------- */
   function veLuyenTap() {
     var m = $("man-luyenTap"); m.textContent = "";
-    m.appendChild(trauNoi("trau-reading.png", ["Các bạn thử sức với 3 câu này nhé!", "Nói to câu trả lời trước, viết vào ô nếu muốn, rồi bấm “Xem gợi ý” để đối chiếu."]));
+    m.appendChild(trauNoi("trau-reading.png", NP.en() ? ["Try these 3 questions!", "Say your answer out loud first, write it in the box if you like, then press “Show hint” to compare."] : ["Các bạn thử sức với 3 câu này nhé!", "Nói to câu trả lời trước, viết vào ô nếu muốn, rồi bấm “Xem gợi ý” để đối chiếu."]));
     var ds = tao("div", "np-lt"), xong = 0, giongNgay = 0, batDauLT = 0, cauLT = [];
-    var nutTiep = nut("ttv-nut phai", "Sang Vận dụng ›", function () { moBuoc("vanDung"); });
-    var nhac = tao("p", "np-ghi-chu-nho", "Các bạn làm đủ 3 câu để nhận sao nhé.");
+    var nutTiep = nut("ttv-nut phai", t("Sang Vận dụng ›", "On to Apply ›"), function () { moBuoc("vanDung"); });
+    var nhac = tao("p", "np-ghi-chu-nho", t("Các bạn làm đủ 3 câu để nhận sao nhé.", "Do all 3 questions to earn a star."));
     function capNhat() {
       if (xong === B.luyenTap.length) {
-        choSao("luyenTap"); nhac.textContent = "Các bạn làm xong cả 3 câu rồi. Được 1 sao!";
+        choSao("luyenTap"); nhac.textContent = t("Các bạn làm xong cả 3 câu rồi. Được 1 sao!", "You’ve finished all 3 questions. 1 star!");
         // Từng câu: tu = gợi ý đáp án trong dữ liệu bài; dung = bấm "Giống rồi" ngay. Bé tự đối chiếu nên không đoán loại lỗi.
         ghiKetQua("luyen-tap", giongNgay, B.luyenTap.length, saoTheoTiLe(giongNgay, B.luyenTap.length), giayTu(batDauLT),
           B.luyenTap.map(function (q, i) { return { ma: "lt-c" + (i + 1), tu: String(q.dap || q.hoi).replace(/^Ví dụ\s*:?\s*/, ""), dung: !!cauLT[i], mang: "ngu-phap" }; }));
@@ -237,24 +251,24 @@
     B.luyenTap.forEach(function (q, i) {
       var c = tao("div", "np-cau"), dau = tao("div", "np-cau-dau");
       dau.appendChild(tao("span", "np-cau-so", String(i + 1)));
-      dau.appendChild(nghe(tao("p", "np-lt-hoi", q.hoi), "lt" + (i + 1) + "-hoi")); c.appendChild(dau);
-      var tl = tao("textarea"); tl.rows = 2; tl.placeholder = "Em viết câu trả lời ở đây (không bắt buộc)…"; tl.setAttribute("aria-label", "Câu trả lời của em cho câu " + (i + 1)); c.appendChild(tl);
-      var dap = tao("div", "np-dap"); dap.appendChild(tao("b", null, "Gợi ý: ")); dap.appendChild(document.createTextNode(q.dap)); nghe(dap, "lt" + (i + 1) + "-dap");
-      if (/^Ví dụ/.test(q.dap)) dap.appendChild(tao("span", "np-ghi-chu-nho", " · Câu này có nhiều cách trả lời đúng."));
+      dau.appendChild(nghe(vi(tao("p", "np-lt-hoi", q.hoi)), "lt" + (i + 1) + "-hoi")); c.appendChild(dau);
+      var tl = tao("textarea"); tl.rows = 2; tl.lang = "vi"; tl.placeholder = t("Em viết câu trả lời ở đây (không bắt buộc)…", "Write your answer here (optional)…"); tl.setAttribute("aria-label", t("Câu trả lời của em cho câu ", "Your answer to question ") + (i + 1)); c.appendChild(tl);
+      var dap = tao("div", "np-dap"); dap.appendChild(tao("b", null, t("Gợi ý: ", "Hint: "))); dap.appendChild(vi(tao("span", null, q.dap))); nghe(dap, "lt" + (i + 1) + "-dap");
+      if (/^Ví dụ/.test(q.dap)) dap.appendChild(tao("span", "np-ghi-chu-nho", t(" · Câu này có nhiều cách trả lời đúng.", " · This question has more than one correct answer.")));
       var cham = tao("div", "np-tu-cham"), ph = tao("div", "np-phan-hoi");
       var daXong = false;
       function hoanThanh(nhan, lop) { if (!daXong) { daXong = true; xong++; c.classList.add("xong"); capNhat(); } ph.textContent = ""; ph.appendChild(tao("span", lop, nhan)); cham.hidden = true; }
-      var xem = nut("ttv-nut-phu", "Xem gợi ý", function () {
+      var xem = nut("ttv-nut-phu", t("Xem gợi ý", "Show hint"), function () {
         if (!batDauLT) batDauLT = Date.now();
         dap.classList.add("mo"); xem.hidden = true; cham.hidden = false;
       });
       cham.hidden = true;
-      cham.appendChild(tao("span", "np-ghi-chu-nho", "Câu trả lời của em có giống ý này không?"));
-      cham.appendChild(nut("ttv-nut-phu", "Giống rồi", function () { if (!daXong) { giongNgay++; cauLT[i] = true; } hoanThanh("Đúng rồi!", "ttv-nhan-dung"); }));
-      cham.appendChild(nut("ttv-nut-phu", "Chưa giống", function () {
-        ph.textContent = ""; ph.appendChild(tao("span", "ttv-nhan-sai", "Thử lại nhé"));
-        ph.appendChild(tao("p", null, "Các bạn đọc lại gợi ý rồi nói lại câu trả lời cho đúng nhé."));
-        ph.appendChild(nut("ttv-nut-phu", "Em nói lại rồi", function () { hoanThanh("Giỏi lắm!", "ttv-nhan-dung"); }));
+      cham.appendChild(tao("span", "np-ghi-chu-nho", t("Câu trả lời của em có giống ý này không?", "Is your answer similar to this?")));
+      cham.appendChild(nut("ttv-nut-phu", t("Giống rồi", "Yes, it matches"), function () { if (!daXong) { giongNgay++; cauLT[i] = true; } hoanThanh(t("Đúng rồi!", "Correct!"), "ttv-nhan-dung"); }));
+      cham.appendChild(nut("ttv-nut-phu", t("Chưa giống", "Not yet"), function () {
+        ph.textContent = ""; ph.appendChild(tao("span", "ttv-nhan-sai", t("Thử lại nhé", "Try again!")));
+        ph.appendChild(tao("p", null, t("Các bạn đọc lại gợi ý rồi nói lại câu trả lời cho đúng nhé.", "Read the hint again, then say your answer again correctly.")));
+        ph.appendChild(nut("ttv-nut-phu", t("Em nói lại rồi", "I’ve said it again"), function () { hoanThanh(t("Giỏi lắm!", "Great job!"), "ttv-nhan-dung"); }));
         cham.hidden = true;
       }));
       c.appendChild(xem); c.appendChild(dap); c.appendChild(cham); c.appendChild(ph);
@@ -268,28 +282,28 @@
   /* ---------- 4. Vận dụng ---------- */
   function veVanDung() {
     var m = $("man-vanDung"); m.textContent = "";
-    m.appendChild(trauNoi("trau-cheer.png", ["Bây giờ đến lượt các bạn!", "Các bạn làm việc này cùng bố mẹ, hoặc trong giờ học với thầy cô nhé."]));
+    m.appendChild(trauNoi("trau-cheer.png", NP.en() ? ["Now it’s your turn!", "Do this with someone at home, or in class with your teacher."] : ["Bây giờ đến lượt các bạn!", "Các bạn làm việc này cùng bố mẹ, hoặc trong giờ học với thầy cô nhé."]));
     var the = tao("div", "np-the vien-goc");
-    the.appendChild(tao("h2", null, "Vận dụng"));
-    the.appendChild(nghe(tao("p", "np-nhiem-vu", B.vanDung), "van-dung"));
+    the.appendChild(tao("h2", null, tenBuoc("vanDung")));
+    the.appendChild(nghe(vi(tao("p", "np-nhiem-vu", B.vanDung)), "van-dung"));
     var cv = NP.troChoi(B.so).chamViet, coCham = !!(cv && window.NPChamViet);
     var ketQua = tao("div");
     function xongVanDung() { choSao("vanDung"); veKetQua(ketQua); ketQua.scrollIntoView({ behavior: "smooth", block: "center" }); }
     var v = tao("div", "np-vd-viet"); v.style.marginTop = "12px";
-    if (coCham) var ld = tao("p", "np-loi-dan"); ld.appendChild(oBt(null, "but")); ld.appendChild(document.createTextNode(" " + cv.loiDan)); v.appendChild(ld);
-    var lb = tao("label", null, coCham ? "Bài viết của em" : "Em viết ở đây (không bắt buộc)"); lb.htmlFor = "o-van-dung";
-    var tl = tao("textarea"); tl.id = "o-van-dung"; tl.rows = 4; tl.setAttribute("spellcheck", "false");
+    if (coCham) { var ld = tao("p", "np-loi-dan"); ld.appendChild(oBt(null, "but")); ld.appendChild(document.createTextNode(" " + dich(cv.loiDan))); v.appendChild(ld); }
+    var lb = tao("label", null, coCham ? t("Bài viết của em", "Your writing") : t("Em viết ở đây (không bắt buộc)", "Write here (optional)")); lb.htmlFor = "o-van-dung";
+    var tl = tao("textarea"); tl.id = "o-van-dung"; tl.rows = 4; tl.lang = "vi"; tl.setAttribute("spellcheck", "false");
     var batDauViet = 0; tl.addEventListener("input", function () { if (!batDauViet) batDauViet = Date.now(); });
     v.appendChild(lb); v.appendChild(tl);
-    v.appendChild(tao("p", "np-ghi-chu-nho", "Chữ các bạn viết chỉ để tập, không được lưu lại và không gửi đi đâu."));
+    v.appendChild(tao("p", "np-ghi-chu-nho", t("Chữ các bạn viết chỉ để tập, không được lưu lại và không gửi đi đâu.", "Your writing is just for practice. It is not saved or sent anywhere.")));
     the.appendChild(v);
     var bangCham = tao("div", "np-cham-bai"); bangCham.setAttribute("aria-live", "polite");
     if (coCham) {
       var hangNut = tao("div", "np-dieu-huong");
-      hangNut.appendChild(nut("ttv-nut", "Trâu Con chấm bài", function () { chamBai(); }));
+      hangNut.appendChild(nut("ttv-nut", t("Trâu Con chấm bài", "Check my writing"), function () { chamBai(); }));
       if (cv.viDu) {
-        var mau = tao("details", "np-vi-du"); mau.appendChild(tao("summary", null, "Xem bài mẫu"));
-        mau.appendChild(tao("p", null, cv.viDu)); hangNut.appendChild(mau);
+        var mau = tao("details", "np-vi-du"); mau.appendChild(tao("summary", null, t("Xem bài mẫu", "See an example")));
+        mau.appendChild(vi(tao("p", null, cv.viDu))); hangNut.appendChild(mau);
       }
       the.appendChild(hangNut); the.appendChild(bangCham);
     }
@@ -297,16 +311,19 @@
 
     /* Trâu Con chấm: tiêu chí máy kiểm tra được (js/cham-viet.js); ý, chính tả để người lớn chấm thêm */
     function chamBai() {
-      var r = NPChamViet.cham(tl.value, cv);
+      var r = NPChamViet.cham(tl.value, cv, { en: NP.en(), dich: dich });
       bangCham.textContent = "";
-      if (r.rong) { bangCham.appendChild(tao("p", "np-nhac-rong", "Các bạn viết bài vào ô trước, rồi bấm chấm bài nhé.")); tl.focus(); return; }
+      if (r.rong) { bangCham.appendChild(tao("p", "np-nhac-rong", t("Các bạn viết bài vào ô trước, rồi bấm chấm bài nhé.", "Write in the box first, then press “Check my writing”."))); tl.focus(); return; }
       var dauKq = tao("div", "np-kq-dau");
       var im = tao("img"); im.src = NP.trau(r.sao === 3 ? "trau-cheer.png" : "trau-thinking.png"); im.alt = ""; dauKq.appendChild(im);
       var chu = tao("div");
-      var sao = tao("div", "np-kq-sao"); sao.setAttribute("aria-label", r.sao + " trên 3 sao");
+      var sao = tao("div", "np-kq-sao"); sao.setAttribute("aria-label", r.sao + t(" trên 3 sao", " of 3 stars"));
       for (var i = 0; i < 3; i++) sao.appendChild(tao("span", "ttv-sao" + (i < r.sao ? "" : " ttv-sao-tat")));
       chu.appendChild(sao);
-      chu.appendChild(tao("p", "np-kq-loi", r.sao === 3 && r.soHoi ? "Các bạn làm đúng những gì mình kiểm tra được. Chỗ có dấu ? mình chưa chắc, các bạn nhờ bố mẹ xem giúp nhé!"
+      chu.appendChild(tao("p", "np-kq-loi", NP.en() ? (r.sao === 3 && r.soHoi ? "Everything I could check is correct. I’m not sure about the items marked ?, so ask a parent or teacher to look."
+        : r.sao === 3 ? "You met every requirement. Great job!"
+        : "You met " + r.soDat + "/" + r.tong + " requirements. Fix the items marked ✗, then check again!")
+        : r.sao === 3 && r.soHoi ? "Các bạn làm đúng những gì mình kiểm tra được. Chỗ có dấu ? mình chưa chắc, các bạn nhờ bố mẹ xem giúp nhé!"
         : r.sao === 3 ? "Các bạn viết đúng hết các yêu cầu rồi. Giỏi quá!"
         : "Các bạn đúng " + r.soDat + "/" + r.tong + " yêu cầu. Sửa chỗ có dấu ✗ rồi chấm lại nhé!"));
       dauKq.appendChild(chu); bangCham.appendChild(dauKq);
@@ -314,17 +331,17 @@
       r.ketQua.forEach(function (k) {
         var li = tao("li", k.hoi ? "hoi" : k.dat ? "dat" : "chua");
         li.appendChild(tao("span", "dau", k.hoi ? "?" : k.dat ? "✓" : "✗"));
-        var nd = tao("span"); nd.appendChild(tao("b", null, k.ten)); if ((!k.dat || k.hoi) && k.nhac) nd.appendChild(tao("span", "nhac", k.nhac));
+        var nd = tao("span"); nd.appendChild(tao("b", null, dich(k.ten))); if ((!k.dat || k.hoi) && k.nhac) nd.appendChild(tao("span", "nhac", k.nhac));
         li.appendChild(nd); ul.appendChild(li);
       });
       bangCham.appendChild(ul);
       if (cv.nguoiLon && cv.nguoiLon.length) {
         var nl = tao("div", "np-nguoi-lon");
-        nl.appendChild(tao("p", "tieu-de", "Cha mẹ / thầy cô chấm thêm"));
-        nl.appendChild(tao("p", "np-ghi-chu-nho", "Trâu Con chỉ chấm được hình thức câu. Người lớn đọc bài và đánh dấu những ý bé làm được:"));
+        nl.appendChild(tao("p", "tieu-de", t("Cha mẹ / thầy cô chấm thêm", "For a parent or teacher to check")));
+        nl.appendChild(tao("p", "np-ghi-chu-nho", t("Trâu Con chỉ chấm được hình thức câu. Người lớn đọc bài và đánh dấu những ý bé làm được:", "Trâu Con can only check the form of the sentences. A parent or teacher reads the writing and ticks what the learner did well:")));
         cv.nguoiLon.forEach(function (y, i) {
           var nhan = tao("label", "np-o-chon"); var o = tao("input"); o.type = "checkbox"; o.id = "nl-" + i;
-          nhan.appendChild(o); nhan.appendChild(tao("span", null, y)); nl.appendChild(nhan);
+          nhan.appendChild(o); nhan.appendChild(tao("span", null, dich(y))); nl.appendChild(nhan);
         });
         bangCham.appendChild(nl);
       }
@@ -338,14 +355,19 @@
       });
       ghiKetQua("viet", r.soDat, r.tong, r.sao, giayTu(batDauViet), cauViet);
       if (r.sao === 3) { xongVanDung(); }
-      else bangCham.appendChild(nut("ttv-nut-phu", "Sửa bài", function () { tl.focus(); tl.scrollIntoView({ behavior: "smooth", block: "center" }); }));
+      else bangCham.appendChild(nut("ttv-nut-phu", t("Sửa bài", "Edit my writing"), function () { tl.focus(); tl.scrollIntoView({ behavior: "smooth", block: "center" }); }));
     }
 
-    var gy = goiY([B.goiY.vanDung, coCham ? "Phần chấm bài: Trâu Con tự kiểm tra số câu, chữ hoa đầu câu, dấu câu và các từ bài yêu cầu, rồi chỉ rõ câu nào cần sửa. Ý câu và chính tả máy chưa chấm được, cha mẹ / thầy cô đọc và đánh dấu ở mục “Cha mẹ / thầy cô chấm thêm”." : ""]);
+    var gy = goiY([B.goiY.vanDung]);
+    if (gy && coCham) { // lời giải thích phần chấm bài là chữ giao diện nên theo ngôn ngữ đã chọn
+      var gc = tao("p", null, t("Phần chấm bài: Trâu Con tự kiểm tra số câu, chữ hoa đầu câu, dấu câu và các từ bài yêu cầu, rồi chỉ rõ câu nào cần sửa. Ý câu và chính tả máy chưa chấm được, cha mẹ / thầy cô đọc và đánh dấu ở mục “Cha mẹ / thầy cô chấm thêm”.",
+        "Writing check: Trâu Con checks the number of sentences, capital letters, end punctuation and the required words, and points out which sentence needs fixing. Meaning and spelling can’t be checked automatically – a parent or teacher reads the writing and ticks the items under “For a parent or teacher to check”."));
+      if (NP.en()) gc.lang = "en"; gy.lastChild.appendChild(gc);
+    }
     if (gy) m.appendChild(gy);
     var dh = tao("div", "np-dieu-huong");
-    if (coCham) dh.appendChild(tao("p", "np-ghi-chu-nho", "Các bạn làm bằng lời nói? Nói cho bố mẹ nghe xong thì bấm:"));
-    dh.appendChild(nut(coCham ? "ttv-nut-phu phai" : "ttv-nut phai", coCham ? "Em đã nói xong" : "Em đã làm xong", xongVanDung));
+    if (coCham) dh.appendChild(tao("p", "np-ghi-chu-nho", t("Các bạn làm bằng lời nói? Nói cho bố mẹ nghe xong thì bấm:", "Did it out loud instead? When you’ve finished telling someone, press:")));
+    dh.appendChild(nut(coCham ? "ttv-nut-phu phai" : "ttv-nut phai", coCham ? t("Em đã nói xong", "I’ve finished saying it") : t("Em đã làm xong", "I’m done"), xongVanDung));
     m.appendChild(dh); m.appendChild(ketQua);
     if (luu.sao.vanDung) veKetQua(ketQua);
   }
@@ -353,43 +375,57 @@
     o.textContent = "";
     var n = NP.soSao(B.so), tong = NP.tongSao(B.so), the = tao("div", "np-the vien-goc np-xong");
     var im = tao("img"); im.src = NP.trau(n === 4 ? "trau-cheer.png" : "trau-thumbs-up.png"); im.alt = ""; the.appendChild(im);
-    var hang = tao("div", "sao-hang"); hang.setAttribute("aria-label", n + " trên " + tong + " sao");
+    var hang = tao("div", "sao-hang"); hang.setAttribute("aria-label", n + t(" trên ", " of ") + tong + t(" sao", " stars"));
     NP.buocCua(B.so).forEach(function (k) { hang.appendChild(tao("span", "ttv-sao" + (luu.sao[k] ? "" : " ttv-sao-tat"))); });
     the.appendChild(hang);
     if (n === tong) {
-      the.appendChild(tao("h2", null, "Các bạn giỏi quá!"));
-      the.appendChild(tao("p", null, "Các bạn đã xong Bài " + B.so + " với đủ " + tong + " sao. Mình rất vui được học cùng các bạn!"));
+      the.appendChild(tao("h2", null, t("Các bạn giỏi quá!", "Well done!")));
+      the.appendChild(tao("p", null, t("Các bạn đã xong Bài " + B.so + " với đủ " + tong + " sao. Mình rất vui được học cùng các bạn!", "You’ve finished Lesson " + B.so + " with all " + tong + " stars. I really enjoyed learning with you!")));
     } else {
       var thieu = NP.buocCua(B.so).filter(function (k) { return !luu.sao[k]; });
-      the.appendChild(tao("h2", null, "Còn " + thieu.length + " sao nữa thôi!"));
-      the.appendChild(tao("p", null, "Các bạn quay lại bước: " + thieu.map(function (k) { return TEN_BUOC[k][1]; }).join(", ") + " để nhận đủ sao nhé."));
+      the.appendChild(tao("h2", null, t("Còn " + thieu.length + " sao nữa thôi!", "Just " + thieu.length + " more star" + (thieu.length > 1 ? "s" : "") + " to go!")));
+      var tenThieu = thieu.map(tenBuoc).join(", ");
+      the.appendChild(tao("p", null, t("Các bạn quay lại bước: " + tenThieu + " để nhận đủ sao nhé.", "Go back to: " + tenThieu + " to earn all the stars.")));
       var hb = tao("div", "np-nut-hang"); hb.style.justifyContent = "center";
-      thieu.forEach(function (k) { hb.appendChild(nut("ttv-nut-phu", TEN_BUOC[k][1], function () { if (k === "khamPha") { theKP = 0; veKhamPha(); } moBuoc(k); })); });
+      thieu.forEach(function (k) { hb.appendChild(nut("ttv-nut-phu", tenBuoc(k), function () { if (k === "khamPha") { theKP = 0; veKhamPha(); } moBuoc(k); })); });
       the.appendChild(hb);
     }
     var sau = NP.bai(B.so + 1), h2 = tao("div", "np-nut-hang"); h2.style.justifyContent = "center";
-    if (sau) { var a = tao("a", "ttv-nut", "Bài " + sau.so + ": " + sau.ten + " ›"); a.href = "bai.html#bai-" + sau.so; h2.appendChild(a); }
-    var ve = tao("a", "ttv-nut-phu", "Về danh sách bài"); ve.href = "index.html#ds-bai"; h2.appendChild(ve);
+    if (sau) { var a = tao("a", "ttv-nut", NP.en() ? "Lesson " + sau.so + ": " + (sau.en ? sau.en.ten : sau.ten) + " ›" : "Bài " + sau.so + ": " + sau.ten + " ›"); a.href = "bai.html#bai-" + sau.so; h2.appendChild(a); }
+    var ve = tao("a", "ttv-nut-phu", t("Về danh sách bài", "Back to the lesson list")); ve.href = "index.html#ds-bai"; h2.appendChild(ve);
     the.appendChild(h2); o.appendChild(the);
   }
 
   function veChuyenBai() {
     var n = $("chuyen-bai"); n.textContent = "";
     var truoc = NP.bai(B.so - 1), sau = NP.bai(B.so + 1);
-    if (truoc) { var a = tao("a", "ttv-nut-phu", "‹ Bài " + truoc.so); a.href = "bai.html#bai-" + truoc.so; n.appendChild(a); }
-    if (sau) { var b = tao("a", "ttv-nut-phu phai", "Bài " + sau.so + " ›"); b.href = "bai.html#bai-" + sau.so; n.appendChild(b); }
+    if (truoc) { var a = tao("a", "ttv-nut-phu", t("‹ Bài ", "‹ Lesson ") + truoc.so); a.href = "bai.html#bai-" + truoc.so; n.appendChild(a); }
+    if (sau) { var b = tao("a", "ttv-nut-phu phai", t("Bài ", "Lesson ") + sau.so + " ›"); b.href = "bai.html#bai-" + sau.so; n.appendChild(b); }
   }
 
   function moBai() {
     B = NP.bai(soTuHash()); luu = NP.doc(B.so); luu.sao = luu.sao || {};
-    document.title = "Bài " + B.so + ": " + B.ten + " – Ngữ pháp tiếng Việt";
     theKP = 0;
-    veThanh(); veKhoiDong(); veKhamPha(); veLuyenTap(); veVanDung(); veChuyenBai();
+    veTatCa();
     moBuoc("khoiDong");
     kiemTraHocThu(0);
   }
+  function veTatCa() {
+    NP.ganNgonNgu();
+    document.title = NP.en() ? "Lesson " + B.so + ": " + (B.en ? B.en.ten : B.ten) + " – Vietnamese Grammar" : "Bài " + B.so + ": " + B.ten + " – Ngữ pháp tiếng Việt";
+    veThanh(); veKhoiDong(); veKhamPha(); veLuyenTap(); veVanDung(); veChuyenBai();
+  }
+  /* Đổi ngôn ngữ: vẽ lại chữ hướng dẫn, giữ bước và thẻ đang mở, giữ chữ đang viết trong các ô (trò chơi đang chơi bắt đầu lại) */
+  function veLaiNgonNgu() {
+    if (!B) return;
+    var o = Array.prototype.map.call(document.querySelectorAll("#bai textarea"), function (x) { return x.value; });
+    var kp = theKP; veTatCa(); theKP = kp; veKhamPha();
+    Array.prototype.forEach.call(document.querySelectorAll("#bai textarea"), function (x, i) { if (o[i]) x.value = o[i]; });
+    moBuoc(buocHien || "khoiDong", true);
+  }
   window.addEventListener("hashchange", moBai);
   moBai();
+  NP.theoNgonNgu(veLaiNgonNgu);
 })();
 </script>
 </body>

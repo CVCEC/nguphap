@@ -396,3 +396,21 @@ main.np-chinh { padding: 0 16px 32px; }
 .np-nghe.ttv-nut-bieu-tuong { width: 44px; height: 44px; }
 .bieu .ttv-bt, .tc-bieu .ttv-bt, .np-khoi-ten .ttv-bt, .np-muc-tieu > span .ttv-bt { width: 1.3em; height: 1.3em; }
 .np-loi-dan .ttv-bt { width: 1.1em; height: 1.1em; vertical-align: -0.2em; }
+
+/* ---------- Song ngữ (29-11-2026): data-np-nn trên <html> do js/chung.js đặt theo TTV.ngonNgu ---------- */
+html:not([data-np-nn="en"]) .np-chi-en { display: none !important; }
+html[data-np-nn="en"] .np-chi-vi { display: none !important; }
+/* English: đoạn giải thích tiếng Anh hiện sẵn, không cần nút EN */
+html[data-np-nn="en"] .np-giai-en { display: block; }
+html[data-np-nn="en"] .np-en { display: none; }
+.np-the-bai .ten-vi { margin: -2px 0 0 50px; font-weight: 700; font-size: .92rem; color: var(--ttv-chu-phu); }
+.np-ten-vi { display: block; font-size: .95rem; font-weight: 700; color: var(--ttv-chu-phu); margin-top: 2px; }
+@media (max-width: 420px) {
+  .np-the-bai .ten-vi { margin-left: 0; }
+  .np-tu-cham .ttv-nut-phu, .np-dieu-huong .ttv-nut, .np-dieu-huong .ttv-nut-phu { white-space: normal; }
+}
+/* Tên bước tiếng Anh không bẻ dòng ở dấu gạch nối ("Warm-up") trên điện thoại */
+html[data-np-nn="en"] .np-buoc button > span:not(.bieu):not(.da) { white-space: nowrap; }
+@media (max-width: 420px) { html[data-np-nn="en"] .np-buoc button { font-size: .8rem; padding: 6px 4px; } }
+html[data-np-nn="en"] .np-them::after { content: "Show more"; }
+html[data-np-nn="en"] .np-khoi[open] .np-them::after { content: "Show less"; }
