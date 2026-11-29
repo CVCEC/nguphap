@@ -207,7 +207,7 @@
       choSao("troChoi");
       hang.appendChild(nut("ttv-nut phai", "Sang Luyện tập ›", function () { moBuoc("luyenTap"); }));
     }, xongTro: function (j, kq) {
-      var dung = Math.max(kq.dung, 1), toiDa = dung + kq.sai;
+      var dung = kq.dung, toiDa = Math.max(1, kq.dung + kq.sai);   // không nâng điểm (29-11-2026)
       ghiKetQua("tro-" + (j + 1), dung, toiDa, saoTheoTiLe(dung, toiDa), kq.giay, kq.cau);
     } });
     var gy = goiY(["Trò chơi giúp bé luyện lại điều vừa khám phá. Nếu bé chọn sai, hãy hỏi: “Con nhìn xem từ nào đứng đầu câu?” rồi để bé tự thử lại. Bé có thể chơi lại nhiều lần."]);
