@@ -151,7 +151,7 @@ main.np-chinh { padding: 0 16px 32px; }
 /* ---------- Trang bài học ---------- */
 .np-bai-thanh { position: sticky; top: 0; z-index: 20; background: var(--ttv-the); border-bottom: 2px solid var(--ttv-vien); }
 .np-bai-thanh-trong { max-width: 900px; margin: 0 auto; display: flex; align-items: center; gap: 10px; padding: 8px 14px; }
-.np-ve { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 12px; border-radius: var(--ttv-bo-nut); font-weight: 800;
+.np-ve { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; min-width: 44px; justify-content: center; padding: 0 12px; border-radius: var(--ttv-bo-nut); font-weight: 800;
   color: var(--ttv-chu); text-decoration: none; border: 2px solid var(--ttv-vien); background: var(--ttv-the); }
 .np-ve:hover { background: var(--ttv-nen); }
 .np-bai-nhan { flex: 1 1 auto; min-width: 0; font-family: var(--ttv-phong-tieu-de); font-weight: 800; font-size: 1.05rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
