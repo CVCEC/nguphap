@@ -10,7 +10,8 @@
   function nut(lop, chu, viec) { var b = tao("button", lop, chu); b.type = "button"; if (viec) b.addEventListener("click", viec); return b; }
   function nfc(s) { return String(s == null ? "" : s).normalize("NFC"); }
   function hoaDau(s) { s = nfc(s); return s.charAt(0).toUpperCase() + s.slice(1); }
-  function rung(el) { el.classList.remove("rung"); void el.offsetWidth; el.classList.add("rung"); }
+  // Lắc nhẹ một lần khi sai: dùng hiệu ứng chung của bộ mẫu (ttv-lac)
+  function rung(el) { el.classList.remove("ttv-lac"); void el.offsetWidth; el.classList.add("ttv-lac"); }
 
   /* Tranh "ai gọi ai": người bên trái nói "ơi!" về phía người bên phải */
   function tranhGoi(t) {
@@ -43,10 +44,12 @@
     if (!dung && loi) c.loi = loi;
     dem.cau.push(c);
   }
-  function phanHoi(o, dung, them) {
+  // loai (tuỳ chọn): loại lỗi theo TTV.loaiLoi → câu gợi ý cụ thể (D5, 29-11-2026)
+  function phanHoi(o, dung, them, loai) {
     if (dem) { if (dung) dem.dung++; else dem.sai++; }
     o.textContent = "";
-    o.appendChild(tao("span", dung ? "ttv-nhan-dung" : "ttv-nhan-sai", dung ? "Đúng rồi!" : "Thử lại nhé"));
+    var chuSai = (loai && window.TTV && TTV.goiYLoi) ? TTV.goiYLoi(loai, "vi") : "Thử lại nhé";
+    o.appendChild(tao("span", dung ? "ttv-nhan-dung" : "ttv-nhan-sai", dung ? "Đúng rồi!" : chuSai));
     if (them) o.appendChild(tao("span", "tc-them", them));
   }
   function chamVong(n, i) {
@@ -117,7 +120,7 @@
           phanHoi(ph, true, hoan);
           ghiCau("c" + (i + 1), hoan, !daSai, "trat-tu"); // thẻ đã đặt đủ, chỉ có thể sai thứ tự
           setTimeout(function () { i++; if (i < tc.vong.length) ve(); else xongTro(); }, 1300);
-        } else { daSai = true; oTrong.forEach(function (s) { s.classList.add("sai"); }); rung(hang); phanHoi(ph, false, "Chạm vào ô để bỏ thẻ ra, rồi xếp lại nhé."); }
+        } else { daSai = true; oTrong.forEach(function (s) { s.classList.add("sai"); }); rung(hang); phanHoi(ph, false, "Chạm vào ô để bỏ thẻ ra, rồi xếp lại nhé.", "trat-tu"); }
       }
       khung.appendChild(hang); khung.appendChild(kho); khung.appendChild(ph);
     }
@@ -213,7 +216,7 @@
     chamTu: "Chạm vào phần đúng trong câu nhé.",
     phanLoai: "Chạm vào một thẻ, rồi chạm vào giỏ đúng. Các bạn cũng có thể kéo thẻ thả vào giỏ."
   };
-  var BIEU = { chonTranh: "🖼️", xepCau: "🧩", chamTu: "👆", phanLoai: "🧺" };
+  var BIEU = { chonTranh: "kinh-lup", xepCau: "tro-choi", chamTu: "dung", phanLoai: "sach" };  // tên biểu tượng của bộ mẫu
 
   /** Vẽ chuỗi trò chơi vào khung. tuyChon.xong() khi xong trò cuối.
    *  tuyChon.xongTro(j, { dung, sai, giay, cau }) mỗi lần chơi xong trò thứ j (0, 1, 2…), kể cả khi chơi lại. */
@@ -227,7 +230,7 @@
       var cham = tao("div", "np-cham"); cham.setAttribute("aria-hidden", "true");
       ds.forEach(function (_, k) { cham.appendChild(tao("span", k === j ? "dang" : k < j ? "da" : "")); });
       dau.appendChild(cham); the.appendChild(dau);
-      var h = tao("h2"); h.appendChild(tao("span", "tc-bieu", BIEU[tc.loai] || "🎮")); h.appendChild(document.createTextNode(" " + tc.ten)); the.appendChild(h);
+      var h = tao("h2"); var bt = tao("span", "tc-bieu"); bt.setAttribute("aria-hidden", "true"); if (window.TTV && TTV.bieuTuong) bt.innerHTML = TTV.bieuTuong(BIEU[tc.loai] || "tro-choi"); h.appendChild(bt); h.appendChild(document.createTextNode(" " + tc.ten)); the.appendChild(h);
       the.appendChild(tao("p", "tc-huong-dan", tc.huongDan || HUONG_DAN[tc.loai]));
       var choi = tao("div", "tc-choi"); the.appendChild(choi);
       khung.appendChild(the);
@@ -241,7 +244,7 @@
         xong.appendChild(tao("span", "ttv-nhan-dung", "Đúng rồi!"));
         xong.appendChild(tao("p", null, j < ds.length - 1 ? "Các bạn xong trò “" + tc.ten + "” rồi!" : "Các bạn đã chơi xong cả " + ds.length + " trò. Giỏi quá!"));
         var hang = tao("div", "np-dieu-huong");
-        hang.appendChild(nut("ttv-nut-phu", "↺ Chơi lại", function () { moTro(); }));
+        var cl = nut("ttv-nut-phu", "Chơi lại", function () { moTro(); }); if (window.TTV && TTV.bieuTuong) cl.insertAdjacentHTML("afterbegin", TTV.bieuTuong("lam-lai")); hang.appendChild(cl);
         if (j < ds.length - 1) hang.appendChild(nut("ttv-nut phai", "Trò tiếp ›", function () { j++; moTro(); }));
         else if (tuyChon && tuyChon.xong) tuyChon.xong(hang);
         xong.appendChild(hang); choi.appendChild(xong);

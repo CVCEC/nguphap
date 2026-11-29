@@ -389,3 +389,10 @@ main.np-chinh { padding: 0 16px 32px; }
 .np-vd-hang { position: relative; }
 .np-vd-hang > .np-nghe { position: absolute; right: 0; top: 50%; transform: translateY(-50%); margin: 0; }
 .np-vd:has(.np-vd-hang > .np-nghe:not([hidden])) .np-vd-hang { padding-right: 52px; }
+
+/* U2 (29-11-2026): hệ nút chung của bộ mẫu. Nút EN dùng .ttv-nut-en; biểu tượng nét đơn thay emoji */
+.ttv-nut-en.np-en { border-color: var(--ttv-chu); color: var(--ttv-chu); background: var(--ttv-the); }
+.ttv-nut-en.np-en[aria-expanded="true"] { background: var(--ttv-chu); color: #FFFFFF; }
+.np-nghe.ttv-nut-bieu-tuong { width: 44px; height: 44px; }
+.bieu .ttv-bt, .tc-bieu .ttv-bt, .np-khoi-ten .ttv-bt, .np-muc-tieu > span .ttv-bt { width: 1.3em; height: 1.3em; }
+.np-loi-dan .ttv-bt { width: 1.1em; height: 1.1em; vertical-align: -0.2em; }
