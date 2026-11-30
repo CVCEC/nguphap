@@ -3,7 +3,7 @@
 Góc học nâng cao của Làng học tập Trâu Con: 37 bài từ tiếng, từ, cụm từ đến câu và hội thoại.
 Trang: https://nguphap.cvcec.org (GitHub Pages, kho CVCEC/nguphap).
 
-- `index.html` – trang chủ: Mục tiêu học tập, Học xong các bạn có thể, Tổng quan nội dung, Hướng dẫn cho cha mẹ & thầy cô, danh sách bài.
+- `index.html` – trang chủ: tên góc, phụ đề, danh sách bài và nút "Sổ tay hướng dẫn". Lời chào, Mục tiêu học tập, Học xong các bạn có thể, Tổng quan nội dung, Hướng dẫn cho cha mẹ & thầy cô đã chuyển sang Guide book của cổng (#goc-nguphap) từ 30-11-2026.
 - `bai.html#bai-N` – trang bài dùng chung (N = 1…37): Khởi động, Khám phá, Trò chơi, Luyện tập, Vận dụng.
 - `data/bai-hoc.js` – nội dung 37 bài (từ slide).
 - `data/tro-choi.js` – trò chơi có hình và tiêu chí Trâu Con chấm bài viết của từng bài.

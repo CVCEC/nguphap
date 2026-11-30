@@ -414,3 +414,7 @@ html[data-np-nn="en"] .np-buoc button > span:not(.bieu):not(.da) { white-space: 
 @media (max-width: 420px) { html[data-np-nn="en"] .np-buoc button { font-size: .8rem; padding: 6px 4px; } }
 html[data-np-nn="en"] .np-them::after { content: "Show more"; }
 html[data-np-nn="en"] .np-khoi[open] .np-them::after { content: "Show less"; }
+
+/* Trang chủ góc học (30-11-2026): đầu danh sách bài, kèm nút "Sổ tay hướng dẫn" mở Guide book của cổng */
+.np-ds-dau { display: flex; align-items: center; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; }
+.np-ds-dau .np-ds-tieu-de { margin: 0; }
