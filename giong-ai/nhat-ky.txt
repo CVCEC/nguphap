@@ -1,2 +1,14 @@
-Lô 14 câu – Gemini không trả tiếng: không có tiếng trả về: {"candidates": [{"finishReason": "SAFETY", "index": 0, "finishMessage": "The audio stream could not be completed. Please retry your reque
-Lô 7 câu – Gemini không trả tiếng: không có tiếng trả về: {"candidates": [{"finishReason": "SAFETY", "index": 0, "finishMessage": "The audio stream could not be completed. Please retry your reque
+1.00  ấm / ấm ấm.  |  Ấm Ấm Ấm
+1.00  một bạn / các bạn.  |  Một bạn Các bạn
+0.71  Láy có thể làm đổi sắc thái.  |  Lấy có thể làm đuổi sắc thái
+1.00  Từ đứng trước danh từ có thể biểu đạt số lượng.  |  Từ đứng trước danh từ có thể biểu đạt số lượng.
+1.00  Tiếng, từ, cụm từ và câu.  |  tiếng, từ, cụm từ và câu
+0.83  học · sinh học sinh hai học sinh.  |  học sinh hai học sinh
+1.00  “Học sinh” có hai tiếng và là một từ. “Hai học sinh” là một cụm từ.  |  Học sinh có hai tiếng và là một từ Hai học sinh là một cụm từ
+1.00  Thêm một từ để nói việc “đọc” đang diễn ra.  |  thêm một từ để nói việc, đọc, đang diễn ra.
+1.00  “Đang đọc”.  |  Đang đọc
+1.00  “Thư viện” có mấy tiếng và mấy từ?  |  Thư viện có mấy tiếng và mấy từ.
+1.00  Hai tiếng, một từ.  |  hai tiếng, một từ
+0.90  Đọc “Em về rồi” theo giọng kể và giọng hỏi.  |  Đọc. Em về rồi. Theo giọng kỷ và giọng hỏi.
+1.00  “Em về rồi.” và “Em về rồi?”  |  em về rồi và em về rồi
+0.94  Thu âm hai câu về cùng một việc. Dùng “đang” trong câu đầu và “sẽ” trong câu sau.  |  Thu âm hai câu về cùng một việc Dùng ĐANG trong câu đầu và SẾ trong câu sau
