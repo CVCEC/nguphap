@@ -1,35 +1,4 @@
-1.00  ấm / ấm ấm.  |  Ấm Ấm Ấm
-1.00  một bạn / các bạn.  |  Một bạn Các bạn
-0.71  Láy có thể làm đổi sắc thái.  |  Lấy có thể làm đuổi sắc thái
-1.00  Từ đứng trước danh từ có thể biểu đạt số lượng.  |  Từ đứng trước danh từ có thể biểu đạt số lượng.
-1.00  Tiếng, từ, cụm từ và câu.  |  tiếng, từ, cụm từ và câu
-0.83  học · sinh học sinh hai học sinh.  |  học sinh hai học sinh
-1.00  “Học sinh” có hai tiếng và là một từ. “Hai học sinh” là một cụm từ.  |  Học sinh có hai tiếng và là một từ Hai học sinh là một cụm từ
-1.00  Thêm một từ để nói việc “đọc” đang diễn ra.  |  thêm một từ để nói việc, đọc, đang diễn ra.
-1.00  “Đang đọc”.  |  Đang đọc
-1.00  “Thư viện” có mấy tiếng và mấy từ?  |  Thư viện có mấy tiếng và mấy từ.
-1.00  Hai tiếng, một từ.  |  hai tiếng, một từ
-0.90  Đọc “Em về rồi” theo giọng kể và giọng hỏi.  |  Đọc. Em về rồi. Theo giọng kỷ và giọng hỏi.
-1.00  “Em về rồi.” và “Em về rồi?”  |  em về rồi và em về rồi
-0.94  Thu âm hai câu về cùng một việc. Dùng “đang” trong câu đầu và “sẽ” trong câu sau.  |  Thu âm hai câu về cùng một việc Dùng ĐANG trong câu đầu và SẾ trong câu sau
-Lô 20 câu: khoảng lặng chưa rõ, cắt theo mốc chữ của Whisper
-1.00  Bài 3. Từ đơn và cấu tạo từ ghép.  |  Bài 3 Từ đơn và cấu tạo từ ghép
-0.90  “Sách”, “sách vở”, “sách giáo khoa” khác nhau thế nào?  |  Sách, sách vờ, sách giáo khoa, khác nhau thế nào?
-0.50  Từ đơn.  |  Tử đơn
-1.00  nhà, bút, mưa.  |  Nhà Bút Mưa
-1.00  Mỗi ví dụ có một yếu tố cấu tạo từ. Nhiều từ đơn quen thuộc chỉ có một tiếng.  |  Mỗi ví dụ có một yếu tố cấu tạo từ. Nhiều từ đơn quen thuộc chỉ có một tiếng.
-0.33  Ghép đẳng lập.  |  Gép đăng lập
-0.67  quần áo, sách vở, bàn ghế.  |  quần áo sách vờ bàn gỉ
-1.00  Các yếu tố có vai trò tương đối ngang nhau. Từ ghép có thể gọi chung cả một nhóm đồ vật.  |  Các yếu tố có vai trò tương đối ngang nhau, từ ghép có thể gọi chung cả một nhóm đồ vật.
-0.67  Ghép chính phụ.  |  ghép chính phủ.
-1.00  xe đạp.  |  Xe đạp
-1.00  xe điện.  |  xe điện
-1.00  “Xe” nêu loại rộng. Yếu tố đi sau giúp gọi tên từng loại xe.  |  Xe, nêu loại rộng Yếu tố đi sau giúp gọi tên từng loại xe
-1.00  Trật tự trong từ ghép.  |  Trật tự trong từ ghép
-0.00  bàn ghế.  |  Bạn gỷ
-1.00  ghế bàn.  |  ghế bàn
-1.00  “Bàn ghế” là cách gọi quen dùng.  |  Bàn ghế là cách gọi quen dùng
-1.00  Đổi trật tự có thể làm kết hợp kém tự nhiên.  |  đổi trật tự có thể làm kết hợp kém tự nhiên.
-1.00  Xếp “mũ”, “bàn ghế”, “xe điện” vào ba nhóm đã học.  |  xếp, mũ, bàn ghế, xe điện vào 3 nhóm đã học
-0.93  “mũ” là từ đơn, “bàn ghế” ghép đẳng lập, “xe điện” ghép chính phụ.  |  Mũ là tử đơn, bàn ghế ghép đẳng lập, xe điện ghép chính phụ
-1.00  Phần nào của “xe điện” chỉ loại rộng?  |  phần nào của xe điện chỉ loại rộng.
+1.00  “Xe” là yếu tố chính.  |  Xe là yếu tố chính.
+1.00  Tìm một từ ghép có “áo” đứng trước.  |  tìm một từ ghép có áo đứng trước
+1.00  Ví dụ “áo mưa”, “áo khoác”.  |  Ví dụ, áo mưa, áo khoác
+1.00  Nói ba điều em thấy trên bàn học. Dùng ít nhất một từ ghép và giải thích cách các tiếng kết hợp.  |  Nói 3 điều em thấy trên bàn học Dùng ít nhất 1 từ ghép và giải thích cách các tiếng kết hợp
