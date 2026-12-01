@@ -13,3 +13,13 @@ Lô 20 câu – Gemini không trả tiếng: không có tiếng trả về: {"ca
 0.33  Láy âm đầu và láy vần.  |  Lảy ấm đầu và lảy vừng
 1.00  lung linh.  |  Lung linh
 0.00  lác đác.  |  Lạc đạc
+0.67  “Lung linh” lặp âm đầu l.  |  Lung linh, lập âm đầu, lờ
+0.00  “Lác đác” lặp vần ac.  |  Lát đát, lập vình, ác
+0.80  Số tiếng và bậc láy.  |  số tiếng và bậc lấy
+0.00  sạch sành sanh.  |  sịch sình sinh
+0.50  lúng ta lúng túng.  |  Lũng ta, lũng túng
+0.89  Có tổ hợp láy ba tiếng hoặc bốn tiếng.  |  có tổ hợp lấy 3 tiếng hoặc 4 tiếng.
+0.67  Bậc láy xét số lần thực hiện phép láy.  |  Bật lấy xét số lần thực hiện phép lấy.
+0.75  Sắc thái trong câu.  |  sắc thải trong câu
+1.00  Mưa rơi tí tách.  |  Mưa rơi tí tách
+1.00  Ánh đèn lung linh.  |  Ánh đèn lung linh
