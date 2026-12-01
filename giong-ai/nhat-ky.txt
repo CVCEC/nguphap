@@ -23,3 +23,11 @@ Lô 20 câu – Gemini không trả tiếng: không có tiếng trả về: {"ca
 0.75  Sắc thái trong câu.  |  sắc thải trong câu
 1.00  Mưa rơi tí tách.  |  Mưa rơi tí tách
 1.00  Ánh đèn lung linh.  |  Ánh đèn lung linh
+0.86  Từ láy có thể gợi âm thanh, hình ảnh, nhịp điệu hoặc mức độ.  |  từ lấy có thể gợi âm thanh, hình ảnh, nhiệp điệu hoặc mức độ
+0.71  Tìm âm đầu lặp trong “lung linh”.  |  tìm ấm đầu lập trong lung linh
+0.67  Âm đầu l.  |  âm đầu lờ
+0.83  Tìm vần lặp trong “lác đác”.  |  tìm vần lập trong lác đác
+0.00  Vần ac.  |  Vịnh ác
+0.86  Thêm từ láy vào câu “Gió thổi …”  |  thêm từ lấy vào câu gió thổi
+1.00  Ví dụ “Gió thổi vi vu.”  |  Ví dụ, gió thổi vi vu
+0.95  Viết hai câu tả thời tiết nơi em sống. Dùng hai từ láy rồi đọc cho cả lớp nghe.  |  Viết hai câu tả thời tiết nơi em sống Dùng hai từ lấy rồi đọc cho cả lớp nghe
