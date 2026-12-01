@@ -102,7 +102,8 @@ HTML/CSS/JS thuần; dữ liệu bài trong const BAI_HOC đầu script; chạm/
 - Trang chủ: index.html (tên góc, nút "Sổ tay hướng dẫn", danh sách bài). Các khối Mục tiêu, Học xong, Tổng quan, Hướng dẫn cha mẹ & thầy cô đã chuyển sang Sổ tay của cổng (#goc-nguphap) từ 30-11-2026. Từ 30-11-2026 góc này thuộc Lộ trình 15+ (nhom "lo-trinh"), là tài liệu tham khảo Bậc 2–4.
 - Trang bài dùng chung: bai.html#bai-1 … #bai-37. Mỗi bài 5 bước: Khởi động · Khám phá (4 thẻ) · Trò chơi · Luyện tập (3 câu, tự đối chiếu gợi ý) · Vận dụng (Trâu Con chấm bài viết).
 - Trò chơi và tiêu chí chấm viết: data/tro-choi.js (window.NP_TRO_CHOI, theo số bài); bộ chơi js/tro-choi.js (chonTranh, xepCau, chamTu, phanLoai); bộ chấm js/cham-viet.js (chấm trên máy, không gửi bài đi). Tiêu chí mem: true chỉ nhắc nhẹ, không trừ sao.
-- Kiểm tra trước khi đẩy: node tests/cham-viet.test.js và node tests/tro-choi.test.js (mọi vòng chơi hợp lệ, bài mẫu đạt 3 sao).
+- Kiểm tra trước khi đẩy: node tests/cham-viet.test.js, node tests/tro-choi.test.js (mọi vòng chơi hợp lệ, bài mẫu đạt 3 sao) và node tests/en.test.js (đủ giải thích tiếng Anh cho thẻ Khám phá).
+- Giải thích tiếng Anh cho 4 thẻ Khám phá (bình duyệt, CVCEC duyệt 01-12-2026): data/bai-hoc-en.js (window.NGU_PHAP_EN[số bài].khamPha[i]); ở English hiện sẵn dưới thẻ, ở tiếng Việt mở bằng nút EN. Sửa thẻ ở bai-hoc.js thì sửa câu tiếng Anh. Vận dụng ghi rõ máy chỉ chấm hình thức; mục "Tự soát thêm" (dữ liệu nguoiLon) cho người tự học đánh dấu.
 - Dữ liệu: data/bai-hoc.js (window.NGU_PHAP). goiY = ghi chú dẫn dắt trên slide, hiện trong nút "Gợi ý cho cha mẹ & thầy cô". dam = ô nền đậm như trên slide.
 - Tranh: assets/tranh/ (tranh vẽ riêng cho bài giảng). Bài không có tranh riêng dùng tranh của chủ đề.
 - Sửa css/ hoặc js/, data/ thì nâng số ?v= trong index.html và bai.html để máy tải bản mới.
