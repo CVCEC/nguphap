@@ -7,14 +7,15 @@
 <meta name="theme-color" content="#FFF8EC">
 <meta name="robots" content="noimageindex">
 <link rel="stylesheet" href="https://mau.cvcec.org/v1/cvcec-chung.css">
-<link rel="stylesheet" href="css/ngu-phap.css?v=7">
+<link rel="stylesheet" href="css/ngu-phap.css?v=8">
 <script src="https://mau.cvcec.org/v1/cvcec-chung.js" defer></script>
 <script src="data/bai-hoc.js?v=3"></script>
+<script src="data/bai-hoc-en.js?v=1"></script>
 <script src="data/tro-choi.js?v=3"></script>
 <script src="data/dich-en.js?v=1"></script>
 <script src="js/chung.js?v=3"></script>
 <script src="js/tro-choi.js?v=6"></script>
-<script src="js/cham-viet.js?v=3"></script>
+<script src="js/cham-viet.js?v=4"></script>
 </head>
 <body class="ttv-trang" data-ttv-nen="don-gian">
 
@@ -192,6 +193,17 @@
     });
     return vd;
   }
+  /* Giải thích tiếng Anh của thẻ (data/bai-hoc-en.js, bình duyệt 01-12-2026). English: hiện sẵn (CSS);
+     tiếng Việt: mở bằng nút EN. Thiếu bản dịch thì không vẽ gì. */
+  function giaiEn(i) {
+    var d = window.NGU_PHAP_EN && NGU_PHAP_EN[B.so], chu = d && d.khamPha && d.khamPha[i];
+    var o = document.createDocumentFragment(); if (!chu) return o;
+    var hop = tao("p", "np-giai-en np-kp-en", chu); hop.lang = "en"; hop.id = "kp-en-" + B.so + "-" + (i + 1);
+    var ne = nut("ttv-nut-en np-en np-kp-nut-en", "English", function () { var mo = !hop.classList.contains("mo"); hop.classList.toggle("mo", mo); ne.setAttribute("aria-expanded", String(mo)); });
+    ne.lang = "en"; ne.setAttribute("aria-expanded", "false"); ne.setAttribute("aria-controls", hop.id); ne.setAttribute("aria-label", "Explain in English");
+    var hang = tao("div", "np-kp-en-hang"); hang.appendChild(ne);
+    o.appendChild(hang); o.appendChild(hop); return o;
+  }
   function veKhamPha() {
     var m = $("man-khamPha"); m.textContent = "";
     var k = B.khamPha[theKP], the = tao("div", "np-the vien-goc");
@@ -203,6 +215,7 @@
     the.appendChild(nghe(vi(tao("h2", null, k.ten)), K + "-ten"));
     the.appendChild(veViDu(k, K));
     var g = vi(tao("div", "np-giai")); k.giai.forEach(function (x, j) { g.appendChild(nghe(tao("p", null, x), K + "-g" + (j + 1))); }); the.appendChild(g);
+    the.appendChild(giaiEn(theKP));
     m.appendChild(the);
     var gy = goiY([k.goiY]); if (gy) m.appendChild(gy);
     var dh = tao("div", "np-dieu-huong");
@@ -282,7 +295,7 @@
   /* ---------- 4. Vận dụng ---------- */
   function veVanDung() {
     var m = $("man-vanDung"); m.textContent = "";
-    m.appendChild(trauNoi("trau-cheer.png", NP.en() ? ["Now it’s your turn!", "Do this with someone at home, or in class with your teacher."] : ["Bây giờ đến lượt các bạn!", "Các bạn làm việc này cùng bố mẹ, hoặc trong giờ học với thầy cô nhé."]));
+    m.appendChild(trauNoi("trau-cheer.png", NP.en() ? ["Now it’s your turn!", "Write it down, or say it out loud – on your own or with someone you study with."] : ["Bây giờ đến lượt các bạn!", "Các bạn viết ra, hoặc nói to – tự làm hoặc cùng người học chung nhé."]));
     var the = tao("div", "np-the vien-goc");
     the.appendChild(tao("h2", null, tenBuoc("vanDung")));
     the.appendChild(nghe(vi(tao("p", "np-nhiem-vu", B.vanDung)), "van-dung"));
@@ -305,11 +318,14 @@
         var mau = tao("details", "np-vi-du"); mau.appendChild(tao("summary", null, t("Xem bài mẫu", "See an example")));
         mau.appendChild(vi(tao("p", null, cv.viDu))); hangNut.appendChild(mau);
       }
-      the.appendChild(hangNut); the.appendChild(bangCham);
+      // Bình duyệt 01-12-2026: nói rõ máy chỉ chấm hình thức (người tự học không có ai chấm thêm)
+      var gh = tao("p", "np-ghi-chu-nho np-cham-hinh-thuc", t("Máy chỉ chấm hình thức (độ dài, từ cần dùng), chưa chấm ý và chính tả.", "The checker only looks at form (length, required words), not meaning or spelling."));
+      if (NP.en()) gh.lang = "en";
+      the.appendChild(hangNut); the.appendChild(gh); the.appendChild(bangCham);
     }
     m.appendChild(the);
 
-    /* Trâu Con chấm: tiêu chí máy kiểm tra được (js/cham-viet.js); ý, chính tả để người lớn chấm thêm */
+    /* Trâu Con chấm: tiêu chí máy kiểm tra được (js/cham-viet.js); ý, chính tả người học tự soát (mục "nguoiLon" trong dữ liệu) */
     function chamBai() {
       var r = NPChamViet.cham(tl.value, cv, { en: NP.en(), dich: dich });
       bangCham.textContent = "";
@@ -320,10 +336,10 @@
       var sao = tao("div", "np-kq-sao"); sao.setAttribute("aria-label", r.sao + t(" trên 3 sao", " of 3 stars"));
       for (var i = 0; i < 3; i++) sao.appendChild(tao("span", "ttv-sao" + (i < r.sao ? "" : " ttv-sao-tat")));
       chu.appendChild(sao);
-      chu.appendChild(tao("p", "np-kq-loi", NP.en() ? (r.sao === 3 && r.soHoi ? "Everything I could check is correct. I’m not sure about the items marked ?, so ask a parent or teacher to look."
+      chu.appendChild(tao("p", "np-kq-loi", NP.en() ? (r.sao === 3 && r.soHoi ? "Everything I could check is correct. I’m not sure about the items marked ? – read your writing aloud and compare it with the example."
         : r.sao === 3 ? "You met every requirement. Great job!"
         : "You met " + r.soDat + "/" + r.tong + " requirements. Fix the items marked ✗, then check again!")
-        : r.sao === 3 && r.soHoi ? "Các bạn làm đúng những gì mình kiểm tra được. Chỗ có dấu ? mình chưa chắc, các bạn nhờ bố mẹ xem giúp nhé!"
+        : r.sao === 3 && r.soHoi ? "Các bạn làm đúng những gì mình kiểm tra được. Chỗ có dấu ? mình chưa chắc, các bạn đọc to bài viết và so với bài mẫu nhé!"
         : r.sao === 3 ? "Các bạn viết đúng hết các yêu cầu rồi. Giỏi quá!"
         : "Các bạn đúng " + r.soDat + "/" + r.tong + " yêu cầu. Sửa chỗ có dấu ✗ rồi chấm lại nhé!"));
       dauKq.appendChild(chu); bangCham.appendChild(dauKq);
@@ -337,8 +353,8 @@
       bangCham.appendChild(ul);
       if (cv.nguoiLon && cv.nguoiLon.length) {
         var nl = tao("div", "np-nguoi-lon");
-        nl.appendChild(tao("p", "tieu-de", t("Cha mẹ / thầy cô chấm thêm", "For a parent or teacher to check")));
-        nl.appendChild(tao("p", "np-ghi-chu-nho", t("Trâu Con chỉ chấm được hình thức câu. Người lớn đọc bài và đánh dấu những ý bé làm được:", "Trâu Con can only check the form of the sentences. A parent or teacher reads the writing and ticks what the learner did well:")));
+        nl.appendChild(tao("p", "tieu-de", t("Tự soát thêm", "Check it yourself")));
+        nl.appendChild(tao("p", "np-ghi-chu-nho", t("Máy chưa chấm ý và chính tả. Các bạn đọc to bài viết, so với bài mẫu, nếu có thể thì nhờ người biết tiếng Việt xem giúp, rồi tự đánh dấu những ý đã làm được:", "The checker can’t judge meaning or spelling. Read your writing aloud, compare it with the example, ask someone who knows Vietnamese to look if you can, then tick what you managed to do:")));
         cv.nguoiLon.forEach(function (y, i) {
           var nhan = tao("label", "np-o-chon"); var o = tao("input"); o.type = "checkbox"; o.id = "nl-" + i;
           nhan.appendChild(o); nhan.appendChild(tao("span", null, dich(y))); nl.appendChild(nhan);
@@ -360,13 +376,13 @@
 
     var gy = goiY([B.goiY.vanDung]);
     if (gy && coCham) { // lời giải thích phần chấm bài là chữ giao diện nên theo ngôn ngữ đã chọn
-      var gc = tao("p", null, t("Phần chấm bài: Trâu Con tự kiểm tra số câu, chữ hoa đầu câu, dấu câu và các từ bài yêu cầu, rồi chỉ rõ câu nào cần sửa. Ý câu và chính tả máy chưa chấm được, cha mẹ / thầy cô đọc và đánh dấu ở mục “Cha mẹ / thầy cô chấm thêm”.",
-        "Writing check: Trâu Con checks the number of sentences, capital letters, end punctuation and the required words, and points out which sentence needs fixing. Meaning and spelling can’t be checked automatically – a parent or teacher reads the writing and ticks the items under “For a parent or teacher to check”."));
+      var gc = tao("p", null, t("Phần chấm bài: Trâu Con tự kiểm tra số câu, chữ hoa đầu câu, dấu câu và các từ bài yêu cầu, rồi chỉ rõ câu nào cần sửa. Ý câu và chính tả máy chưa chấm được: người học tự đọc to, so với bài mẫu (hoặc nhờ người biết tiếng Việt xem giúp) rồi đánh dấu ở mục “Tự soát thêm”.",
+        "Writing check: Trâu Con checks the number of sentences, capital letters, end punctuation and the required words, and points out which sentence needs fixing. Meaning and spelling can’t be checked automatically – learners read their writing aloud, compare it with the example (or ask someone who knows Vietnamese) and tick the items under “Check it yourself”."));
       if (NP.en()) gc.lang = "en"; gy.lastChild.appendChild(gc);
     }
     if (gy) m.appendChild(gy);
     var dh = tao("div", "np-dieu-huong");
-    if (coCham) dh.appendChild(tao("p", "np-ghi-chu-nho", t("Các bạn làm bằng lời nói? Nói cho bố mẹ nghe xong thì bấm:", "Did it out loud instead? When you’ve finished telling someone, press:")));
+    if (coCham) dh.appendChild(tao("p", "np-ghi-chu-nho", t("Các bạn làm bằng lời nói? Nói to xong thì bấm:", "Did it out loud instead? When you’ve finished, press:")));
     dh.appendChild(nut(coCham ? "ttv-nut-phu phai" : "ttv-nut phai", coCham ? t("Em đã nói xong", "I’ve finished saying it") : t("Em đã làm xong", "I’m done"), xongVanDung));
     m.appendChild(dh); m.appendChild(ketQua);
     if (luu.sao.vanDung) veKetQua(ketQua);

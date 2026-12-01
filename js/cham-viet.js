@@ -2,7 +2,7 @@
  * cham-viet.js – Trâu Con chấm bài viết ở bước Vận dụng (góc Ngữ pháp tiếng Việt).
  * Chấm trên máy, không gửi bài đi đâu. Chỉ chấm những điều máy kiểm tra được chắc chắn:
  * số câu, viết hoa đầu câu, dấu câu cuối câu, có dùng đúng từ bài yêu cầu.
- * Ý câu, chính tả, cách dùng từ để cha mẹ / thầy cô chấm thêm (mục "nguoiLon" trong dữ liệu).
+ * Máy chỉ chấm hình thức; ý câu, chính tả, cách dùng từ người học tự soát (đọc to, so với bài mẫu; mục "nguoiLon" trong dữ liệu).
  * Dùng trong trình duyệt (window.NPChamViet) và trong Node (kiểm thử).
  */
 (function (goc, tao) {
@@ -117,7 +117,7 @@
       var f = KIEM[k.loai], nhac = f ? f(ds, k, L) : null;
       // k.mem: tiêu chí máy chỉ đoán được (theo danh sách từ quen). Không tìm thấy thì nhắc nhẹ, không trừ điểm.
       if (nhac && k.mem) ketQua.push({ ten: k.ten, dat: true, hoi: true, nhac: nhac + " " + (k.memNhac ? L.d(k.memNhac)
-        : L.en ? "If you used a different word, ask a parent or teacher to check." : "Nếu em đã dùng từ khác, nhờ bố mẹ hoặc thầy cô xem giúp nhé.") });
+        : L.en ? "If you used a different word, compare your writing with the example, or ask someone who knows Vietnamese." : "Nếu các bạn đã dùng từ khác, hãy so với bài mẫu hoặc nhờ người biết tiếng Việt xem giúp nhé.") });
       else ketQua.push({ ten: k.ten, dat: !nhac, nhac: nhac });
     });
     var soDat = ketQua.filter(function (r) { return r.dat; }).length, tong = ketQua.length;

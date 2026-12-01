@@ -418,3 +418,9 @@ html[data-np-nn="en"] .np-khoi[open] .np-them::after { content: "Show less"; }
 /* Trang chủ góc học (30-11-2026): đầu danh sách bài, kèm nút "Sổ tay hướng dẫn" mở Guide book của cổng */
 .np-ds-dau { display: flex; align-items: center; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; }
 .np-ds-dau .np-ds-tieu-de { margin: 0; }
+
+/* Bình duyệt 01-12-2026: giải thích tiếng Anh dưới mỗi thẻ Khám phá (data/bai-hoc-en.js); English: hiện sẵn, ẩn nút */
+.np-kp-en-hang { display: flex; justify-content: flex-end; margin: 10px 0 6px; }
+html[data-np-nn="en"] .np-kp-en-hang { display: none; }
+.np-kp-en { margin: 8px 0 0; overflow-wrap: anywhere; }
+.np-cham-hinh-thuc { margin: 8px 0 0; }
