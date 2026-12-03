@@ -9,3 +9,13 @@ Lô 20 câu – Gemini không trả tiếng: không có tiếng trả về: {"ca
 1.00  Phần âm giống nhau.  |  Phần âm giống nhau.
 0.00  cây cỏ.  |  gây cao
 0.50  lấp lánh.  |  Lấp lảnh
+1.00  “Cây cỏ” dựa vào quan hệ nghĩa.  |  Cây cỏ dựa vào quan hệ nghĩa
+0.80  “Lấp lánh” có sự lặp âm đầu tạo hình ảnh.  |  Lấp lãnh, có sự lập âm đầu, tạo hình ảnh
+1.00  Di chuyển kiểu cấu tạo.  |  di chuyển kiểu cấu tạo
+1.00  Ăn uống đủ chất.  |  ăn uống đủ chất
+1.00  Bé ăn uống rất chậm.  |  Bé ăn uống rất chậm
+1.00  “Ăn uống” có thể bao quát cả ăn lẫn uống.  |  Ăn uống có thể bao quát cả ăn, lẫn uống
+1.00  Trong ngữ cảnh chỉ nói về bữa ăn, nét nghĩa “uống” có thể mờ đi.  |  Trong ngữ cảnh chỉ nói về bữa ăn, nét nghĩa uống có thể mờ đi.
+1.00  Chuyển biến nghĩa.  |  chuyển biến nghĩa
+1.00  chân người, chân bàn, chân núi.  |  chân người, chân bàn, chân núi
+1.00  Từ “chân” có thêm cách dùng dựa trên điểm giống nhau về vị trí hoặc chức năng.  |  từ chân có thêm cách dùng dựa trên điểm giống nhau về vị trí hoặc chức năng.
