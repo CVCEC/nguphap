@@ -1,1 +1,11 @@
-
+Lô 20 câu – Gemini không trả tiếng: không có tiếng trả về: {"candidates": [{"finishReason": "SAFETY", "index": 0, "finishMessage": "The audio stream could not be completed. Please retry your reque
+0.90  Bài 5. Ranh giới từ và sự biến đổi nghĩa.  |  Bài 5 Danh giới từ và sự biến đổi nghĩa
+1.00  “Chân bàn” có liên quan gì đến “chân em”?  |  Chân bàn có liên quan gì đến chân em?
+1.00  Hai cách nhìn một từ.  |  Hai cách nhìn một từ
+0.50  nhà cửa.  |  Nhà cưa
+1.00  cái cửa nhà em.  |  Cái cửa nhà em
+1.00  “Nhà cửa” gọi chung chỗ ở.  |  Nhà cửa, gọi chung chỗ ở
+1.00  “Cửa nhà em” cho biết cái cửa thuộc về nhà em.  |  Cửa nhà em Cho biết cái cửa thuộc về nhà em
+1.00  Phần âm giống nhau.  |  Phần âm giống nhau.
+0.00  cây cỏ.  |  gây cao
+0.50  lấp lánh.  |  Lấp lảnh
