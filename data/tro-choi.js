@@ -192,12 +192,12 @@
     troChoi: [
       tro("phanLoai", "Gốc Hán hay gốc châu Âu?", {
         gio: gio([["Có yếu tố gốc Hán", "📜"], ["Từ gốc châu Âu", "🌍"]]),
-        the: the([["thủy sản", 0], ["cà phê", 1], ["hải sản", 0], ["búp bê", 1], ["sinh vật", 0], ["xà phòng", 1], ["giáo viên", 0], ["phô mai", 1]])
+        the: the([["thuỷ sản", 0], ["cà phê", 1], ["hải sản", 0], ["búp bê", 1], ["sinh vật", 0], ["xà phòng", 1], ["giáo viên", 0], ["phô mai", 1]])
       }),
       tro("chonTranh", "Yếu tố gốc Hán nghĩa là gì?", { vong: [
-        chon("“Thủy” trong “thủy sản” liên quan đến gì?", "", ["lửa", "nước", "cây"], 1, ["🔥", "💧", "🌳"]),
+        chon("“Thuỷ” trong “thuỷ sản” liên quan đến gì?", "", ["lửa", "nước", "cây"], 1, ["🔥", "💧", "🌳"]),
         chon("“Hải” trong “hải sản” liên quan đến gì?", "", ["biển", "núi", "trời"], 0, ["🌊", "⛰️", "☁️"]),
-        chon("Cá, tôm, cua nuôi hay đánh bắt dưới nước gọi chung là gì?", "", ["búp bê", "ga", "thủy sản"], 2, null, "🐟🦐🦀")
+        chon("Cá, tôm, cua nuôi hay đánh bắt dưới nước gọi chung là gì?", "", ["búp bê", "ga", "thuỷ sản"], 2, null, "🐟🦐🦀")
       ] }),
       tro("chonTranh", "Ghép nguyên hay ghép rút?", { vong: [
         chon("Tên này được tạo thế nào?", "Vinamilk", ["Ghép rút: lấy một phần các tiếng", "Ghép nguyên: giữ cả chuỗi từ"], 0),
@@ -302,9 +302,9 @@
       ] }),
       tro("chonTranh", "Cách nói nào tự nhiên?", { vong: [
         chon("Chọn cách nói tự nhiên:", "", ["rất đỏ au", "rất đỏ"], 1, ["🍅", "🍅"]),
-        chon("Chọn cách nói tự nhiên:", "", ["trắng xóa", "rất trắng xóa"], 0, ["❄️", "❄️"]),
+        chon("Chọn cách nói tự nhiên:", "", ["trắng xoá", "rất trắng xoá"], 0, ["❄️", "❄️"]),
         chon("Chọn cách nói tự nhiên:", "", ["rất đen sì", "đen sì"], 1, ["⚫", "⚫"])
-      ] }, { nhac: "“Đỏ au”, “trắng xóa”, “đen sì” đã có mức độ rồi, không cần thêm “rất” nhé." })
+      ] }, { nhac: "“Đỏ au”, “trắng xoá”, “đen sì” đã có mức độ rồi, không cần thêm “rất” nhé." })
     ],
     chamViet: viet("Các bạn tả nơi em đang ở bằng hai tính từ, có dùng một từ chỉ mức độ.", "Nhà em rộng và rất ấm.", 1, [
       coTu(["rất", "hơi", "quá", "lắm", "khá", "cực kì", "vô cùng", "hơn"], "Có một từ chỉ mức độ", "từ chỉ mức độ (rất, hơi, quá…)")
@@ -353,7 +353,7 @@
       ] })
     ],
     chamViet: viet("Các bạn viết một đoạn chat hai lượt với người thân ở Việt Nam: một câu em nói, một câu người thân trả lời.",
-      "Cháu chào bà ạ, bà có khỏe không? Bà khỏe, cảm ơn cháu nhé.", 2, [
+      "Cháu chào bà ạ, bà có khoẻ không? Bà khoẻ, cảm ơn cháu nhé.", 2, [
       coTu(["cháu", "con", "em", "mình", "tôi", "ông", "bà", "bố", "mẹ", "ba", "má", "cô", "chú", "bác", "dì", "cậu", "mợ", "thím", "anh", "chị", "bạn"],
         "Có từ xưng hô", "từ xưng hô (cháu, bà, con, mẹ…)", { it: 2, mem: true })
     ], ["Xưng hô đúng với người thân", "Bé chỉ ra được các từ xưng hô (gạch dưới trên giấy hoặc chỉ cho bố mẹ)", CT])
@@ -404,7 +404,7 @@
       ] })
     ],
     chamViet: viet("Các bạn viết một câu dùng “vì” để giải thích một thói quen và một câu dùng “nếu” để nêu kế hoạch cuối tuần.",
-      "Em hay uống sữa vì sữa giúp em khỏe. Nếu trời đẹp, cuối tuần em sẽ đi công viên.", 2, [
+      "Em hay uống sữa vì sữa giúp em khoẻ. Nếu trời đẹp, cuối tuần em sẽ đi công viên.", 2, [
       coTu(["vì"], "Có “vì”", "“vì”"),
       coTu(["nếu"], "Có “nếu”", "“nếu”")
     ], ["Câu có “vì” giải thích một thói quen", "Câu có “nếu” nói về kế hoạch cuối tuần", CT])
@@ -420,7 +420,7 @@
       tro("chamTu", "Tìm từ nhấn mạnh", { vong: [
         cham("Chạm vào từ nhấn mạnh:", "Chính|Mai|mở|cửa|.", [0]),
         cham("Chạm vào từ cho thấy số lượng làm người nói chú ý:", "Lan|đọc|đến|ba|quyển|.", [2], "📚📚📚"),
-        cham("Chạm vào từ nhấn mạnh:", "Chính|em|tìm thấy|chìa khóa|.", [0], "🔑")
+        cham("Chạm vào từ nhấn mạnh:", "Chính|em|tìm thấy|chìa khoá|.", [0], "🔑")
       ] }),
       tro("chonTranh", "“Đến” nghĩa nào?", { vong: [
         chon("“Đến” ở đây có nghĩa gì?", "Em đến trường.", ["Đi tới một nơi", "Nhấn mạnh số lượng nhiều"], 0, ["🚶", "🔢"]),
@@ -894,7 +894,7 @@
       ] })
     ],
     chamViet: viet("Các bạn soạn 5–6 lượt lời khi gọi cho ông bà, có câu kể, câu hỏi, câu ghép và một câu phủ định.",
-      "Con chào bà ạ!\nBà khỏe không ạ?\nBà khỏe, con ạ.\nVì trời mưa nên chúng con gói quà trong nhà.\nBà nhận được quà chưa ạ?\nBà chưa nhận được, con ạ.", 5, [
+      "Con chào bà ạ!\nBà khoẻ không ạ?\nBà khoẻ, con ạ.\nVì trời mưa nên chúng con gói quà trong nhà.\nBà nhận được quà chưa ạ?\nBà chưa nhận được, con ạ.", 5, [
       { loai: "coDau", dau: ["?"], ten: "Có câu hỏi (dấu ?)", thieu: "câu hỏi (dấu ?)" },
       coTu(["không", "chưa", "chẳng", "không phải"], "Có một câu phủ định", "câu phủ định (không, chưa…)"),
       coTu(["vì", "nên", "nếu", "thì", "nhưng", "còn", "tuy"], "Có câu ghép có từ nối", "từ nối của câu ghép (vì … nên, nếu … thì, nhưng…)", { mem: true })

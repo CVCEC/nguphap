@@ -439,7 +439,7 @@ window.NGU_PHAP = {
      "giai": [
       "Các yếu tố có vai trò tương đối ngang nhau. Từ ghép có thể gọi chung cả một nhóm đồ vật."
      ],
-     "goiY": "Khám phá (4–5 phút). Hỏi “Quần áo mùa đông” có nhất thiết chỉ hai món riêng lẻ không. Ví dụ mở rộng “chờ đợi” minh họa các yếu tố gần nghĩa."
+     "goiY": "Khám phá (4–5 phút). Hỏi “Quần áo mùa đông” có nhất thiết chỉ hai món riêng lẻ không. Ví dụ mở rộng “chờ đợi” minh hoạ các yếu tố gần nghĩa."
     },
     {
      "ten": "Ghép chính phụ",
@@ -556,7 +556,7 @@ window.NGU_PHAP = {
       "Hai tiếng lặp lại gần như toàn bộ.",
       "Có trường hợp âm hoặc thanh biến đổi khi láy."
      ],
-     "goiY": "Khám phá (4–5 phút). So sánh “xanh” với “xanh xanh”, rồi “đều” với “đều đều”. Nêu “đo đỏ” để minh họa láy có biến đổi thanh."
+     "goiY": "Khám phá (4–5 phút). So sánh “xanh” với “xanh xanh”, rồi “đều” với “đều đều”. Nêu “đo đỏ” để minh hoạ láy có biến đổi thanh."
     },
     {
      "ten": "Láy âm đầu và láy vần",
@@ -741,7 +741,7 @@ window.NGU_PHAP = {
       "“Ăn uống” có thể bao quát cả ăn lẫn uống.",
       "Trong ngữ cảnh chỉ nói về bữa ăn, nét nghĩa “uống” có thể mờ đi."
      ],
-     "goiY": "Khám phá (4–5 phút). Hỏi ở mỗi câu, người nói có đang nhắc riêng đến cả việc uống không. Sách dùng “ăn uống” để minh họa việc một từ có thể chuyển giữa các kiểu nhỏ của ghép đẳng lập tùy cách dùng."
+     "goiY": "Khám phá (4–5 phút). Hỏi ở mỗi câu, người nói có đang nhắc riêng đến cả việc uống không. Sách dùng “ăn uống” để minh hoạ việc một từ có thể chuyển giữa các kiểu nhỏ của ghép đẳng lập tuỳ cách dùng."
     },
     {
      "ten": "Chuyển biến nghĩa",
@@ -806,7 +806,7 @@ window.NGU_PHAP = {
      "cot": [],
      "hang": [
       [
-       "thủy sản",
+       "thuỷ sản",
        "hải sản",
        "sinh vật"
       ]
@@ -819,9 +819,9 @@ window.NGU_PHAP = {
       ]
      ],
      "giai": [
-      "Một yếu tố như “thủy” có thể mang nghĩa liên quan đến nước và xuất hiện trong nhiều từ."
+      "Một yếu tố như “thuỷ” có thể mang nghĩa liên quan đến nước và xuất hiện trong nhiều từ."
      ],
-     "goiY": "Khám phá (4–5 phút). Cho lớp so sánh “thủy sản” và “hải sản”. Chú ý trật tự trong “thủy sản” khác cách nói “sản vật dưới nước”. Khuyến khích kiểm tra nghĩa theo cả từ khi gặp yếu tố đồng âm."
+     "goiY": "Khám phá (4–5 phút). Cho lớp so sánh “thuỷ sản” và “hải sản”. Chú ý trật tự trong “thuỷ sản” khác cách nói “sản vật dưới nước”. Khuyến khích kiểm tra nghĩa theo cả từ khi gặp yếu tố đồng âm."
     },
     {
      "ten": "Từ gốc châu Âu",
@@ -891,13 +891,13 @@ window.NGU_PHAP = {
      "giai": [
       "Tên có thể hình thành bằng cách lấy một phần của các tiếng hoặc từ rồi kết hợp lại."
      ],
-     "goiY": "Khám phá (4–5 phút). Dùng Vinamilk (tên một hãng sữa) làm ví dụ minh họa kiểu rút gọn. Cùng lớp thử tạo tên hư cấu cho câu lạc bộ đọc sách và giải thích phần nào đã được rút."
+     "goiY": "Khám phá (4–5 phút). Dùng Vinamilk (tên một hãng sữa) làm ví dụ minh hoạ kiểu rút gọn. Cùng lớp thử tạo tên hư cấu cho câu lạc bộ đọc sách và giải thích phần nào đã được rút."
     }
    ],
    "luyenTap": [
     {
-     "hoi": "Từ nào có yếu tố chỉ nước, “thủy sản” hay “sinh vật”?",
-     "dap": "“Thủy sản”."
+     "hoi": "Từ nào có yếu tố chỉ nước, “thuỷ sản” hay “sinh vật”?",
+     "dap": "“Thuỷ sản”."
     },
     {
      "hoi": "Trong “cà phê”, “cà” có nghĩa như “cà chua” không?",
@@ -1367,7 +1367,7 @@ window.NGU_PHAP = {
      "hang": [
       [
        "đỏ au",
-       "trắng xóa",
+       "trắng xoá",
        "đen sì"
       ]
      ],
@@ -1664,7 +1664,7 @@ window.NGU_PHAP = {
    "luyenTap": [
     {
      "hoi": "Em xưng thế nào khi nói với ông?",
-     "dap": "Ví dụ xưng “cháu” hoặc “con”, tùy cách gọi trong gia đình."
+     "dap": "Ví dụ xưng “cháu” hoặc “con”, tuỳ cách gọi trong gia đình."
     },
     {
      "hoi": "Thay “Lan” ở câu thứ hai trong “Lan đã về. Lan đang ăn cơm”.",
@@ -1716,7 +1716,7 @@ window.NGU_PHAP = {
      "giai": [
       "Định từ thường đứng trước nhóm danh từ và góp phần biểu đạt lượng hoặc phạm vi."
      ],
-     "goiY": "Khám phá (4–5 phút). So sánh “những bạn ấy” và “mọi bạn trong nhóm”. Với lớp khá, giới thiệu “cái” hoặc “mấy” có cách phân tích tùy vị trí và nghĩa."
+     "goiY": "Khám phá (4–5 phút). So sánh “những bạn ấy” và “mọi bạn trong nhóm”. Với lớp khá, giới thiệu “cái” hoặc “mấy” có cách phân tích tuỳ vị trí và nghĩa."
     },
     {
      "ten": "Phó từ đứng trước",
@@ -1758,7 +1758,7 @@ window.NGU_PHAP = {
       ]
      ],
      "giai": [
-      "Vị trí sau động từ hoặc tính từ có thể biểu thị mức độ hoặc kết quả, tùy từ và nghĩa."
+      "Vị trí sau động từ hoặc tính từ có thể biểu thị mức độ hoặc kết quả, tuỳ từ và nghĩa."
      ],
      "goiY": "Khám phá (4–5 phút). Tập trung vào “lắm” và “quá”. Với lớp khá, giải thích “ra” chỉ kết quả trong “tìm ra” nhưng là từ chỉ hướng trong một số kết hợp khác."
     },
@@ -2279,7 +2279,7 @@ window.NGU_PHAP = {
       "Ngữ cố định có cách nói quen dùng.",
       "Với ngữ nửa cố định, một phần có sẵn và phần kia có thể thay đổi theo mẫu."
      ],
-     "goiY": "Khám phá (4–5 phút). Nêu “nhanh như chớp” diễn tả rất nhanh. Trong cách phân tích của tác giả, “đi học”, “đi chơi” minh họa nhóm có một phần ổn định và một phần thay được. Giải thích đây là mục mở rộng."
+     "goiY": "Khám phá (4–5 phút). Nêu “nhanh như chớp” diễn tả rất nhanh. Trong cách phân tích của tác giả, “đi học”, “đi chơi” minh hoạ nhóm có một phần ổn định và một phần thay được. Giải thích đây là mục mở rộng."
     },
     {
      "ten": "Cụm từ chính phụ và đẳng lập",
@@ -2676,7 +2676,7 @@ window.NGU_PHAP = {
      "giai": [
       "Thay thành tố đứng trước giúp người nghe hình dung mức độ của cùng một đặc điểm."
      ],
-     "goiY": "Khám phá (4–5 phút). Mời các em đặt ba cụm trên một thang cảm nhận. Giải thích các mức độ do người nói đánh giá và có thể khác nhau tùy hoàn cảnh."
+     "goiY": "Khám phá (4–5 phút). Mời các em đặt ba cụm trên một thang cảm nhận. Giải thích các mức độ do người nói đánh giá và có thể khác nhau tuỳ hoàn cảnh."
     },
     {
      "ten": "Phụ sau tính từ",
@@ -3227,7 +3227,7 @@ window.NGU_PHAP = {
      "giai": [
       "Câu đặc biệt có thể báo sự xuất hiện hoặc một sự việc cần chú ý ngay."
      ],
-     "goiY": "Khám phá (4–5 phút). Cho lớp đặt vào tình huống. “Có khách!” báo người mới đến. “Cháy!” là lời báo khẩn. Xét cách nói trong tình huống, tránh tự thêm chủ ngữ tùy ý."
+     "goiY": "Khám phá (4–5 phút). Cho lớp đặt vào tình huống. “Có khách!” báo người mới đến. “Cháy!” là lời báo khẩn. Xét cách nói trong tình huống, tránh tự thêm chủ ngữ tuỳ ý."
     },
     {
      "ten": "Câu rút gọn trong hội thoại",
@@ -3521,7 +3521,7 @@ window.NGU_PHAP = {
       "Bổ ngữ có thể nêu đối tượng hoặc vị trí mà hoạt động hướng tới.",
       "“Truyện” cho biết đọc gì, “lên bàn” cho biết đặt ở đâu."
      ],
-     "goiY": "Khám phá (4–5 phút). Dùng động tác đặt vở để minh họa. Hỏi “đặt cái gì?” và “đặt ở đâu?”. Cho lớp thấy một động từ có thể có nhiều phần phụ sau."
+     "goiY": "Khám phá (4–5 phút). Dùng động tác đặt vở để minh hoạ. Hỏi “đặt cái gì?” và “đặt ở đâu?”. Cho lớp thấy một động từ có thể có nhiều phần phụ sau."
     },
     {
      "ten": "Phạm vi của phần bổ sung",
@@ -3796,7 +3796,7 @@ window.NGU_PHAP = {
       "Câu đầu nêu hai hoạt động của “em”.",
       "Câu sau có hai nòng cốt với hai chủ ngữ tách biệt."
      ],
-     "goiY": "Khám phá (4–5 phút). Dùng hai tên khác nhau để minh họa. Nhắc trong ví dụ đời thực có vế lược chủ ngữ theo ngữ cảnh, nên cần xem thêm nghĩa và quan hệ cú pháp."
+     "goiY": "Khám phá (4–5 phút). Dùng hai tên khác nhau để minh hoạ. Nhắc trong ví dụ đời thực có vế lược chủ ngữ theo ngữ cảnh, nên cần xem thêm nghĩa và quan hệ cú pháp."
     },
     {
      "ten": "Sự đối chiếu và tương phản",
@@ -4287,7 +4287,7 @@ window.NGU_PHAP = {
      "giai": [
       "Câu mệnh lệnh, còn gọi là câu cầu khiến, có thể yêu cầu, hướng dẫn hoặc đề nghị người khác làm một việc."
      ],
-     "goiY": "Khám phá (4–5 phút). So sánh cách chỉ dẫn trước lớp với lời nhờ giữa hai người. Nêu vai trò của “hãy”, “giúp” và “nhé”. Chú ý mức độ trực tiếp tùy quan hệ."
+     "goiY": "Khám phá (4–5 phút). So sánh cách chỉ dẫn trước lớp với lời nhờ giữa hai người. Nêu vai trò của “hãy”, “giúp” và “nhé”. Chú ý mức độ trực tiếp tuỳ quan hệ."
     },
     {
      "ten": "Nhắc nhở và ngăn cản",

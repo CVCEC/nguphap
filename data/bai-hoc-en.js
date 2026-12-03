@@ -34,7 +34,7 @@ window.NGU_PHAP_EN = {
   "Words develop extended (figurative) meanings through similarity. Chân “leg, foot”: chân người “a person’s leg”, chân bàn “a table leg”, chân núi “the foot of a mountain” – the lowest, supporting part."
  ] },
  6: { khamPha: [
-  "Many Vietnamese words contain Sino-Vietnamese elements, borrowed from Chinese long ago. Thủy “water” appears in thủy sản “aquatic products”, hải “sea” in hải sản “seafood”, and sinh vật means “living thing”; knowing one element helps you guess many words.",
+  "Many Vietnamese words contain Sino-Vietnamese elements, borrowed from Chinese long ago. Thuỷ “water” appears in thuỷ sản “aquatic products”, hải “sea” in hải sản “seafood”, and sinh vật means “living thing”; knowing one element helps you guess many words.",
   "Words borrowed from French and other European languages are adapted to Vietnamese sounds and spelling and split into syllables: cà phê (French café) “coffee”, búp bê (poupée) “doll”, ga (gare) “railway station”.",
   "A full combined form keeps a whole string of words together as one fixed name. Khai Trí Tiến Đức (literally “open the mind, advance virtue”) works as a single proper name.",
   "A clipped (blended) form takes parts of words and joins them into a new name. Vinamilk = Vina (from Việt Nam) + milk (sữa “milk”)."
@@ -60,7 +60,7 @@ window.NGU_PHAP_EN = {
  10: { khamPha: [
   "Adjectives express qualities or properties of things, actions or states: ấm “warm”, rộng “wide, spacious”, chăm chỉ “hard-working”.",
   "Many adjectives are gradable, and degree words make the level clear: hơi lạnh “a bit cold”, lạnh “cold”, rất lạnh “very cold”. Quá “so, too” also marks a high degree.",
-  "Some adjectives already contain a fixed degree or nuance: đỏ au “bright red”, trắng xóa “dazzling white”, đen sì “pitch-black”. Adding rất “very” to them usually sounds unnatural.",
+  "Some adjectives already contain a fixed degree or nuance: đỏ au “bright red”, trắng xoá “dazzling white”, đen sì “pitch-black”. Adding rất “very” to them usually sounds unnatural.",
   "Words that imitate images or sounds have their own ways of combining. In Ánh đèn lung linh “The lights shimmer” and Tiếng mưa tí tách “The rain goes pitter-patter”, look at the whole sentence to see the word’s role."
  ] },
  11: { khamPha: [
