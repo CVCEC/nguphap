@@ -26,3 +26,7 @@ Lô 3 câu – Gemini không trả tiếng: không có tiếng trả về: {"can
 1.00  Từ nào có yếu tố chỉ nước, “thuỷ sản” hay “sinh vật”?  |  Từ nào có yếu tố chỉ nước, thủy sản hay sinh vật?
 0.00  “Thuỷ sản”.  |  Thuỳ săn
 1.00  Trong “cà phê”, “cà” có nghĩa như “cà chua” không?  |  Trong cà phê, cà có nghĩa như cà chua không?
+0.88  Hai cách dùng của tiếng “cà” khác nhau.  |  Hai cách dùng của tiếng ca khác nhau
+1.00  Nêu điểm khác giữa ghép nguyên và ghép rút.  |  nêu điểm khác giữa ghép nguyên và ghép rút.
+1.00  Ghép nguyên giữ chuỗi từ. Ghép rút lấy một phần để tạo tên.  |  ghép nguyên, giữ chuỗi từ ghép rút, lấy một phần để tạo tên
+0.95  Hỏi một người thân về một từ vay mượn họ hay dùng. Ghi từ đó và đặt một câu tiếng Việt.  |  Hỏi một người thân về một từ vai mượn họ hay dùng. Ghi từ đó và đặt một câu tiếng Việt.
