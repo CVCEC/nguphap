@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#FFF8EC">
 <meta name="robots" content="noimageindex">
 <link rel="stylesheet" href="https://mau.cvcec.org/v1/cvcec-chung.css">
-<link rel="stylesheet" href="css/ngu-phap.css?v=8">
+<link rel="stylesheet" href="css/ngu-phap.css?v=9">
 <script src="https://mau.cvcec.org/v1/cvcec-chung.js" defer></script>
 <script src="data/bai-hoc.js?v=4"></script>
 <script src="data/tro-choi.js?v=4"></script>
@@ -16,20 +16,20 @@
 </head>
 <body class="ttv-trang">
 
-<!-- 1. Banner -->
-<header class="ttv-canh np-dau">
-  <div class="np-dau-trong">
-    <img src="https://mau.cvcec.org/assets/trau-flag.png" alt="Trâu Con vẫy cờ" id="anh-dau">
-    <div class="np-dau-chu">
-      <span class="np-nhan"><span class="np-chi-vi">Nâng cao · Tiếng Việt xếp hình thế nào?</span><span class="np-chi-en" lang="en">Advanced · How does Vietnamese fit together?</span></span>
-      <h1 class="ttv-tieu-de"><span class="np-chi-vi">Ngữ pháp tiếng Việt</span><span class="np-chi-en" lang="en">Vietnamese Grammar</span></h1>
-      <p class="np-phu"><span class="np-chi-vi">Từ tiếng, từ, cụm từ đến câu và lời nói hằng ngày</span><span class="np-chi-en" lang="en">From syllables and words to phrases, sentences and everyday talk</span></p>
-      <div class="np-nut-hang">
+<!-- 1. Banner: tranh vẽ 2D (CVCEC 04-12-2026) – bàn học, sách, thẻ chữ xếp câu, khối chữ. Tranh vẽ bằng SVG; Trâu Con là ảnh chính thức của bộ mẫu (không vẽ lại). -->
+<header class="np-dau">
+<div class="np-bn bn2d">
+  <div class="bn2d-tranh" aria-hidden="true"><svg class="bn2d-nen" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMax slice" focusable="false"><rect class="bn-troi" width="1200" height="400"/><circle class="bn-mt" cx="640" cy="80" r="44"/><g class="bn-may bn-may-troi"><rect x="90" y="58" width="150" height="38" rx="19"/><circle cx="140" cy="58" r="28"/><circle cx="188" cy="64" r="20"/><rect x="760" y="44" width="120" height="30" rx="15"/><circle cx="800" cy="44" r="21"/><circle cx="838" cy="50" r="15"/><rect x="1040" y="118" width="96" height="24" rx="12"/><circle cx="1072" cy="118" r="15"/></g><path class="bn-doi1" d="M0 316 Q160 268 330 298 T660 290 T980 296 T1200 282 V400 H0Z"/><path class="bn-doi2" d="M0 350 Q210 314 430 338 T850 332 T1200 326 V400 H0Z"/><path class="bn-doi3" d="M0 384 Q300 362 600 378 T1200 370 V400 H0Z"/></svg><div class="bn2d-cd"><svg class="bn2d-cd-svg" viewBox="0 0 560 400" focusable="false"><ellipse class="bn-doi1" cx="300" cy="378" rx="250" ry="22"/><rect class="np-go-dam" x="226" y="270" width="14" height="104" rx="4"/><rect class="np-go-dam" x="506" y="270" width="14" height="104" rx="4"/><rect class="np-go" x="206" y="252" width="334" height="22" rx="8"/><rect class="np-go-dam" x="206" y="268" width="334" height="6" rx="3"/><rect class="bn-goc-dam" x="232" y="230" width="104" height="22" rx="4"/><rect class="bn-trang" x="326" y="234" width="8" height="14"/><rect class="bn-goc" x="240" y="210" width="92" height="20" rx="4"/><rect class="bn-trang" x="322" y="214" width="8" height="12"/><rect class="bn-chinh" x="236" y="192" width="96" height="18" rx="4"/><rect class="bn-trang" x="322" y="195" width="8" height="12"/><path class="bn-trang" d="M350 250 L360 222 Q384 214 408 224 L408 250Z"/><path class="bn-goc-nhat" d="M466 250 L456 222 Q432 214 408 224 L408 250Z"/><path class="bn-net np-ke" d="M368 232 Q384 226 400 232 M366 241 Q384 235 400 241 M416 232 Q432 226 448 232 M416 241 Q432 235 450 241"/><g class="np-khoi"><rect x="470" y="214" width="38" height="38" rx="7"/><rect x="498" y="176" width="38" height="38" rx="7" transform="rotate(8 517 195)"/></g><g class="np-khoi-chu"><text x="489" y="241">Đ</text><text x="517" y="203" transform="rotate(8 517 195)">Ơ</text></g><g class="np-the"><rect x="226" y="122" width="74" height="40" rx="10" transform="rotate(-4 263 142)"/><rect x="310" y="114" width="70" height="40" rx="10"/><rect x="390" y="120" width="120" height="40" rx="10" transform="rotate(3 450 140)"/></g><g class="np-the-chu"><text x="263" y="149" transform="rotate(-4 263 142)">Tôi</text><text x="345" y="141">học</text><text x="450" y="147" transform="rotate(3 450 140)">tiếng Việt</text></g><path class="bn-net np-mui" d="M296 182 Q360 200 432 178 M424 172 L434 178 L426 188"/></svg><img class="bn2d-trau" src="https://mau.cvcec.org/assets/trau-flag.png" alt="Trâu Con vẫy cờ" id="anh-dau" width="382" height="334"></div></div>
+  <div class="bn2d-chu">
+    <span class="np-nhan"><span class="np-chi-vi">Nâng cao · Tiếng Việt xếp hình thế nào?</span><span class="np-chi-en" lang="en">Advanced · How does Vietnamese fit together?</span></span>
+    <h1 class="ttv-tieu-de"><span class="np-chi-vi">Ngữ pháp tiếng Việt</span><span class="np-chi-en" lang="en">Vietnamese Grammar</span></h1>
+    <p class="np-phu bn-phu"><span class="np-chi-vi">Từ tiếng, từ, cụm từ đến câu và lời nói hằng ngày</span><span class="np-chi-en" lang="en">From syllables and words to phrases, sentences and everyday talk</span></p>
+    <div class="np-nut-hang">
         <a class="ttv-nut" id="nut-bat-dau" href="bai.html#bai-1">Bắt đầu Bài 1</a>
         <a class="ttv-nut-phu" href="#ds-bai"><span class="np-chi-vi">Chọn bài học</span><span class="np-chi-en" lang="en">Choose a lesson</span></a>
       </div>
-    </div>
   </div>
+</div>
 </header>
 
 <main class="np-chinh" data-ttv-nen="don-gian">
