@@ -7,3 +7,22 @@ Lô 3 câu – Gemini không trả tiếng: không có tiếng trả về: {"can
 1.00  Tìm thêm một cách dùng của “mắt”.  |  tìm thêm một cách dùng của mắt
 1.00  Ví dụ “mắt lưới”, chỉ một ô của tấm lưới.  |  Ví dụ, mắt lưới, chỉ một ô của tấm lưới
 1.00  Chọn “đầu”, “mũi” hoặc “chân”. Đặt hai câu dùng từ đó theo hai nghĩa.  |  Chọn đầu, mũi hoặc chân, đặt hai câu dùng từ đó theo hai nghĩa
+1.00  Bài 6. Từ vay mượn và dạng ghép.  |  bài 6, từ vay mượn và dạng ghép
+1.00  Em gặp từ “cà phê” ở những ngôn ngữ nào?  |  Em gặp từ cà phê ở những ngôn ngữ nào?
+0.50  Yếu tố gốc Hán.  |  yếu tủ gốc hành
+0.50  thuỷ sản, hải sản, sinh vật.  |  thùy sàn, hải sàn, sinh vật
+1.00  Một yếu tố như “thuỷ” có thể mang nghĩa liên quan đến nước và xuất hiện trong nhiều từ.  |  Một yếu tố như thủy có thể mang nghĩa liên quan đến nước và xuất hiện trong nhiều từ
+1.00  Từ gốc châu Âu.  |  Từ gốc châu Âu
+0.80  cà phê, búp bê, ga.  |  Cà phê Búp bê Gà
+1.00  Từ vay mượn có thể thay đổi âm, cách viết và cách phân chia tiếng khi đi vào tiếng Việt.  |  từ vay mượn có thể thay đổi âm, cách viết và cách phân chia tiếng khi đi vào tiếng Việt
+1.00  Dạng ghép nguyên.  |  dạng ghép nguyên
+0.75  Khai Trí Tiến Đức.  |  khai trí tiếng Đức
+0.67  một tên gọi.  |  Một tin gọi
+0.93  Một chuỗi từ được dùng cùng nhau để làm thành một tên gọi cố định.  |  Một chuỗi từ được dùng cùng nhau để làm thành một tên gọi cú định
+1.00  Dạng ghép rút.  |  dạng ghép rút
+0.00  Vinamilk.  |  Ví na miu
+1.00  Việt Nam và milk (sữa).  |  Việt Nam và Milk Sữa
+1.00  Tên có thể hình thành bằng cách lấy một phần của các tiếng hoặc từ rồi kết hợp lại.  |  Tên có thể hình thành bằng cách lấy một phần của các tiếng hoặc từ rồi kết hợp lại.
+1.00  Từ nào có yếu tố chỉ nước, “thuỷ sản” hay “sinh vật”?  |  Từ nào có yếu tố chỉ nước, thủy sản hay sinh vật?
+0.00  “Thuỷ sản”.  |  Thuỳ săn
+1.00  Trong “cà phê”, “cà” có nghĩa như “cà chua” không?  |  Trong cà phê, cà có nghĩa như cà chua không?
