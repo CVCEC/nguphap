@@ -1,3 +1,5 @@
 Lô 7 câu – Gemini không trả tiếng: không có tiếng trả về: {"candidates": [{"finishReason": "SAFETY", "index": 0, "finishMessage": "The audio stream could not be completed. Please retry your reque
 Lô 3 câu – Gemini không trả tiếng: không có tiếng trả về: {"candidates": [{"finishReason": "SAFETY", "index": 0, "finishMessage": "The audio stream could not be completed. Please retry your reque
 1.00  Hai tiếng trong “cây cỏ” giống nhau về âm đầu hay về nghĩa, hay có cả hai?  |  Hai tiếng trong cây cỏ giống nhau về âm đầu hay về nghĩa hay có cả hai
+1.00  Có cả hai dấu hiệu. Quan hệ nghĩa giúp nhận ra từ ghép.  |  Có cả hai dấu hiệu Quan hệ nghĩa giúp nhận ra từ ghép
+1.00  “Chân” trong “chân ghế” chỉ gì?  |  Chân. Trong chân ghế. Chỉ gì.
