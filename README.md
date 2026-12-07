@@ -7,6 +7,13 @@ Trang: https://nguphap.cvcec.org (GitHub Pages, kho CVCEC/nguphap).
 - `bai.html#bai-N` – trang bài dùng chung (N = 1…37): Khởi động, Khám phá, Trò chơi, Luyện tập, Vận dụng.
 - `data/bai-hoc.js` – nội dung 37 bài (từ slide).
 - `data/tro-choi.js` – trò chơi có hình và tiêu chí Trâu Con chấm bài viết của từng bài.
+- `data/goi-y-chung.js` – gợi ý chung cho cha mẹ & thầy cô (Trò chơi, phần chấm bài Vận dụng), song ngữ; trang bài không đọc tệp này.
+
+## Gợi ý cho cha mẹ & thầy cô (từ 07-12-2026)
+
+CVCEC bỏ nút "Gợi ý cho cha mẹ & thầy cô" trong bài; mọi gợi ý chuyển về Sổ tay hướng dẫn của cổng, thẻ `#goc-nguphap`, mục "Gợi ý cho cha mẹ & thầy cô theo từng bài": mỗi bài một mục gấp/mở `#goc-nguphap-bai-N` (Khởi động kèm trang giáo trình, 4 thẻ Khám phá, Luyện tập và Chữa bài, Vận dụng), cộng hai gợi ý chung. Trên thanh đầu bài có nút "?" mở đúng mục đó, cùng tab (`data-ttv-huong-dan`, `TTV.moHuongDan` của bộ mẫu).
+
+Nguồn vẫn ở kho này: `goiY` và `khamPha[i].goiY` trong `data/bai-hoc.js`, `trang`, và `data/goi-y-chung.js`. **Cập nhật:** sửa ở đây, rồi trong kho cổng chạy `node tools/tao-goi-y-goc.js ../nguphap ../hatca` (sinh lại `chung/goi-y-goc.js`, không sửa tay), nâng `?v=` của tệp đó trong `guide-book/index.html` và đẩy kho cổng.
 - `js/tro-choi.js`, `js/cham-viet.js` – bộ chơi và bộ chấm bài viết.
 - `tests/` – kiểm tra dữ liệu: `node tests/tro-choi.test.js`, `node tests/cham-viet.test.js`.
 - `css/ngu-phap.css`, `js/chung.js` – giao diện và hàm dùng chung.
