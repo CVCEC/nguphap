@@ -7,9 +7,9 @@
 <meta name="theme-color" content="#FFF8EC">
 <meta name="robots" content="noimageindex">
 <link rel="stylesheet" href="https://mau.cvcec.org/v1/cvcec-chung.css">
-<link rel="stylesheet" href="css/ngu-phap.css?v=9">
+<link rel="stylesheet" href="css/ngu-phap.css?v=10">
 <script src="https://mau.cvcec.org/v1/cvcec-chung.js" defer></script>
-<script src="data/bai-hoc.js?v=4"></script>
+<script src="data/bai-hoc.js?v=5"></script>
 <script src="data/bai-hoc-en.js?v=2"></script>
 <script src="data/tro-choi.js?v=4"></script>
 <script src="data/dich-en.js?v=2"></script>
@@ -23,6 +23,7 @@
   <div class="np-bai-thanh-trong">
     <a class="np-ve" id="nut-ve" href="index.html#ds-bai" aria-label="Về danh sách bài">‹ <span>Danh sách bài</span></a>
     <div class="np-bai-nhan" id="nhan-bai"></div>
+    <a class="np-ve np-hoi" id="nut-so-tay" href="https://vietclass.cvcec.org/guide-book/#goc-nguphap" data-ttv-huong-dan="goc-nguphap" title="Sổ tay hướng dẫn" aria-label="Sổ tay hướng dẫn">?</a>
     <span class="np-dem-sao" aria-live="polite"><span class="ttv-sao" aria-hidden="true"></span><span id="dem-sao">0/4</span></span>
   </div>
 </header>
@@ -76,12 +77,8 @@
     coTep(tep).then(function (co) { b.hidden = !co; });
     el.appendChild(b); return el;
   }
-  function goiY(cacDoan) {
-    var doan = cacDoan.filter(function (x) { return x; }); if (!doan.length) return null;
-    var d = tao("details", "np-goi-y"), s = tao("summary");
-    s.appendChild(oBt(null, "la-ban")); s.appendChild(tao("span", null, t("Gợi ý cho cha mẹ & thầy cô", "Tips for parents & teachers (in Vietnamese)"))); d.appendChild(s);
-    var r = vi(tao("div")); doan.forEach(function (x) { r.appendChild(tao("p", null, x)); }); d.appendChild(r); return d;
-  }
+  /* Gợi ý cho cha mẹ & thầy cô (goiY của bài, gợi ý chung ở data/goi-y-chung.js): từ 07-12-2026 (CVCEC) không còn nút trong bài;
+     nội dung ở Sổ tay hướng dẫn của cổng (#goc-nguphap, mục #goc-nguphap-bai-N), mở bằng nút "?" trên thanh đầu trang. */
   function choSao(buoc) {
     if (!luu.sao[buoc]) { luu.sao[buoc] = 1; NP.ghi(B.so, luu); }
     veThanh(); veBuoc();
@@ -120,6 +117,11 @@
     nh.textContent = NP.en() ? "Lesson " + B.so + " · " + (B.en ? B.en.ten : B.ten) : "Bài " + B.so + " · " + B.ten;
     nh.appendChild(tao("small", null, c ? (NP.en() ? c.en : c.ten) : ""));
     var ve = $("nut-ve"); ve.setAttribute("aria-label", t("Về danh sách bài", "Back to the lesson list")); ve.querySelector("span").textContent = t("Danh sách bài", "Lessons");
+    // Nút "?" (07-12-2026, CVCEC): gợi ý cho cha mẹ & thầy cô của bài ở Sổ tay hướng dẫn của cổng,
+    // mục gấp/mở #goc-nguphap-bai-N trong thẻ #goc-nguphap (TTV.moHuongDan qua data-ttv-huong-dan; cùng tab).
+    var st = $("nut-so-tay"), theST = "goc-nguphap-bai-" + B.so;
+    st.href = "https://vietclass.cvcec.org/guide-book/#" + theST; st.setAttribute("data-ttv-huong-dan", theST);
+    st.title = t("Sổ tay hướng dẫn – gợi ý cho cha mẹ & thầy cô", "Guide book – tips for parents & teachers"); st.setAttribute("aria-label", st.title);
     $("buoc").setAttribute("aria-label", t("Các bước của bài", "Lesson steps"));
     $("chuyen-bai").setAttribute("aria-label", t("Chuyển bài", "Other lessons"));
     NP.BUOC.forEach(function (k) { $("man-" + k).setAttribute("aria-label", tenBuoc(k)); });
@@ -168,7 +170,6 @@
     hoi.appendChild(nghe(vi(tao("p", "np-cau-hoi", B.cauHoi)), "cau-hoi"));
     hoi.appendChild(tao("p", "np-ghi-chu-nho", t("Các bạn nghĩ một chút rồi nói to câu trả lời. Học xong bài này, mình cùng xem các bạn đoán có đúng không nhé!", "Think for a moment, then say your answer out loud. After the lesson, we’ll see if your guess was right!")));
     m.appendChild(hoi);
-    var gy = goiY([B.goiY.khoiDong, B.trang ? "Tham chiếu giáo trình: " + B.trang + "." : ""]); if (gy) m.appendChild(gy);
     var dh = tao("div", "np-dieu-huong");
     var tiep = nut("ttv-nut phai", t("Bắt đầu khám phá ›", "Start discovering ›"), function () { choSao("khoiDong"); theKP = 0; veKhamPha(); moBuoc("khamPha"); });
     dh.appendChild(tiep); m.appendChild(dh);
@@ -217,7 +218,6 @@
     var g = vi(tao("div", "np-giai")); k.giai.forEach(function (x, j) { g.appendChild(nghe(tao("p", null, x), K + "-g" + (j + 1))); }); the.appendChild(g);
     the.appendChild(giaiEn(theKP));
     m.appendChild(the);
-    var gy = goiY([k.goiY]); if (gy) m.appendChild(gy);
     var dh = tao("div", "np-dieu-huong");
     if (theKP > 0) dh.appendChild(nut("ttv-nut-phu", t("‹ Thẻ trước", "‹ Previous card"), function () { theKP--; veKhamPha(); }));
     if (theKP < B.khamPha.length - 1) dh.appendChild(nut("ttv-nut phai", t("Thẻ tiếp ›", "Next card ›"), function () { theKP++; veKhamPha(); }));
@@ -241,9 +241,6 @@
       var dung = kq.dung, toiDa = Math.max(1, kq.dung + kq.sai);   // không nâng điểm (29-11-2026)
       ghiKetQua("tro-" + (j + 1), dung, toiDa, saoTheoTiLe(dung, toiDa), kq.giay, kq.cau);
     } });
-    var gy = goiY([t("Trò chơi giúp bé luyện lại điều vừa khám phá. Nếu bé chọn sai, hãy hỏi: “Con nhìn xem từ nào đứng đầu câu?” rồi để bé tự thử lại. Bé có thể chơi lại nhiều lần.",
-      "The games help learners practise what they just discovered. After a wrong choice, ask a guiding question (for example, which word comes first in the sentence?) and let them try again. Games can be replayed as often as you like.")]);
-    if (gy) { if (NP.en()) gy.lastChild.lang = "en"; m.appendChild(gy); }
   }
 
   /* ---------- 3. Luyện tập: tự trả lời, đối chiếu gợi ý ---------- */
@@ -288,7 +285,6 @@
       ds.appendChild(c);
     });
     m.appendChild(ds);
-    var gy = goiY([B.goiY.luyenTap, B.goiY.dapAn]); if (gy) m.appendChild(gy);
     var dh = tao("div", "np-dieu-huong"); dh.appendChild(nhac); dh.appendChild(nutTiep); m.appendChild(dh);
   }
 
@@ -374,13 +370,6 @@
       else bangCham.appendChild(nut("ttv-nut-phu", t("Sửa bài", "Edit my writing"), function () { tl.focus(); tl.scrollIntoView({ behavior: "smooth", block: "center" }); }));
     }
 
-    var gy = goiY([B.goiY.vanDung]);
-    if (gy && coCham) { // lời giải thích phần chấm bài là chữ giao diện nên theo ngôn ngữ đã chọn
-      var gc = tao("p", null, t("Phần chấm bài: Trâu Con tự kiểm tra số câu, chữ hoa đầu câu, dấu câu và các từ bài yêu cầu, rồi chỉ rõ câu nào cần sửa. Ý câu và chính tả máy chưa chấm được: người học tự đọc to, so với bài mẫu (hoặc nhờ người biết tiếng Việt xem giúp) rồi đánh dấu ở mục “Tự soát thêm”.",
-        "Writing check: Trâu Con checks the number of sentences, capital letters, end punctuation and the required words, and points out which sentence needs fixing. Meaning and spelling can’t be checked automatically – learners read their writing aloud, compare it with the example (or ask someone who knows Vietnamese) and tick the items under “Check it yourself”."));
-      if (NP.en()) gc.lang = "en"; gy.lastChild.appendChild(gc);
-    }
-    if (gy) m.appendChild(gy);
     var dh = tao("div", "np-dieu-huong");
     if (coCham) dh.appendChild(tao("p", "np-ghi-chu-nho", t("Các bạn làm bằng lời nói? Nói to xong thì bấm:", "Did it out loud instead? When you’ve finished, press:")));
     dh.appendChild(nut(coCham ? "ttv-nut-phu phai" : "ttv-nut phai", coCham ? t("Em đã nói xong", "I’ve finished saying it") : t("Em đã làm xong", "I’m done"), xongVanDung));

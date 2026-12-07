@@ -1,6 +1,7 @@
 /* Dữ liệu 37 bài Ngữ pháp tiếng Việt – sinh từ 3 bộ slide bài giảng (16-11-2026).
    Mỗi bài: Khởi động (cauHoi, mucTieu) · 4 thẻ Khám phá · 3 câu Luyện tập (hoi, dap) · Vận dụng.
-   goiY: ghi chú dẫn dắt trên slide, hiện trong nút "Gợi ý cho cha mẹ & thầy cô". */
+   goiY: ghi chú dẫn dắt trên slide; từ 07-12-2026 hiện ở Sổ tay của cổng (#goc-nguphap, mục #goc-nguphap-bai-N), không còn nút trong bài.
+   Sửa goiY thì chạy ở kho cổng: node tools/tao-goi-y-goc.js (sinh lại chung/goi-y-goc.js). */
 window.NGU_PHAP = {
  "phan": [
   {

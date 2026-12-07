@@ -145,6 +145,7 @@ main.np-chinh { padding: 0 16px 32px; }
 .np-ve { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; min-width: 44px; justify-content: center; padding: 0 12px; border-radius: var(--ttv-bo-nut); font-weight: 800;
   color: var(--ttv-chu); text-decoration: none; border: 2px solid var(--ttv-vien); background: var(--ttv-the); }
 .np-ve:hover { background: var(--ttv-nen); }
+.np-hoi { padding: 0; font-size: 1.15rem; flex: 0 0 auto; }  /* nút "?" mở gợi ý của bài trong Sổ tay (07-12-2026) */
 .np-bai-nhan { flex: 1 1 auto; min-width: 0; font-family: var(--ttv-phong-tieu-de); font-weight: 800; font-size: 1.05rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .np-bai-nhan small { font-family: var(--ttv-phong); color: var(--ttv-chu-phu); font-weight: 700; margin-left: 6px; }
 .np-dem-sao { display: inline-flex; align-items: center; gap: 4px; font-weight: 800; background: #FFF6DF; border-radius: var(--ttv-bo-nut); padding: 4px 12px; min-height: 36px; }
@@ -185,14 +186,6 @@ main.np-chinh { padding: 0 16px 32px; }
 .np-muc-tieu p { margin: 0; line-height: 1.55; }
 .np-muc-tieu b { display: block; font-family: var(--ttv-phong-tieu-de); }
 
-/* Gợi ý cho cha mẹ & thầy cô */
-.np-goi-y { border: 2px dashed var(--ttv-vien); border-radius: 16px; }
-.np-goi-y summary { list-style: none; display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 6px 14px; cursor: pointer; font-weight: 800; color: var(--ttv-chu-phu); }
-.np-goi-y summary::-webkit-details-marker { display: none; }
-.np-goi-y summary::after { content: "＋"; margin-left: auto; }
-.np-goi-y[open] summary::after { content: "－"; }
-.np-goi-y div { padding: 0 14px 12px; line-height: 1.55; color: var(--ttv-chu); }
-.np-goi-y p { margin: 4px 0; }
 
 /* Khám phá: thẻ ví dụ */
 .np-the-dem { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
