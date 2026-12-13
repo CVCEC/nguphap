@@ -48,7 +48,7 @@ VIENEU_PHIEN_BAN = '3.8.7'
 GHIM_MO_HINH = {
     'pnnbao-ump/VieNeu-TTS-v3-Turbo': 'b5daee790bf7f94da74232259b4d8388dd2b80a7',
     'OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano': '6aa02b01e445cc585582cf0ba480bc3ea6c8dd68',
-    'OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX': os.environ.get('GHIM_CODEC_ONNX', ''),
+    'OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX': os.environ.get('GHIM_CODEC_ONNX') or 'ceff0d0749bfb3fa2d61149794ec6feef0d1e1ae',
 }
 GIONG = {'hai-dang': 'Hải Đăng', 'ngoc-huyen': 'Ngọc Huyền'}
 
