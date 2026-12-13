@@ -1,8 +1,8 @@
-Lô 17 câu – Gemini không trả tiếng: 402: {
+Lô 16 câu – Gemini không trả tiếng: 402: {
   "error": {
     "code": 402,
     "message": "Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your p
-Lô 17 câu – Gemini không trả tiếng: 402: {
+Lô 16 câu – Gemini không trả tiếng: 402: {
   "error": {
     "code": 402,
     "message": "Your prepayment credits are depleted. Please go to AI Studio at https://ai.studio/projects to manage your p
