@@ -1,18 +1,11 @@
-# Giọng đọc AI – Ngữ pháp
+# Giọng đọc VieNeu – Ngữ pháp
 
-Robot trên GitHub Actions (`.github/workflows/giong-ai.yml` → `tools/giong_ai.py`) tạo giọng Trâu Con (Google Gemini, giọng **Kore**, miền Bắc) cho 941 câu của 37 bài trong `can-doc.tsv` (tạo bằng `node tools/tao-can-doc.js` từ `data/bai-hoc.js`), lưu thẳng vào đúng thư mục âm thanh của kho. Cách làm giống kho vuihoctiengviet và venhaem.
+Từ 13-12-2026 (CVCEC duyệt), 941 câu của 37 bài trong `can-doc.tsv` (tạo bằng `node tools/tao-can-doc.js` từ `data/bai-hoc.js`; tệp `audio/bai-N/…mp3`) đọc bằng **VieNeu-TTS v3 Turbo** (gói `vieneu` 3.8.7, Apache-2.0), thay giọng AI Kore (Google Gemini) cũ. Giọng tạm, dùng tới khi có giọng người thu. Nút 🔊 Nghe của `bai.html` tự hiện khi tệp có.
 
-- **Chạy khi nào:** mỗi ngày lúc 09:25 UTC, khi sửa `chay.txt`, hoặc bấm tay ở Actions → "Giọng đọc AI" → Run workflow.
-- **Cần:** secret `GEMINI_API_KEY` (của tổ chức CVCEC hoặc của kho này).
-- **Xem tiến độ:** `trang-thai.md`. Nhật ký lần chạy: `nhat-ky.txt`.
-- **Nghe lại:** `kiem-tra.tsv` ghi điểm giống (0–1) giữa câu cần đọc và điều Whisper nghe được. Câu dưới 0,75 nên nghe kỹ. Với chữ cái, vần và đánh vần, Whisper hay nghe sai nên các câu này luôn cần người nghe.
-- **Đọc lại một câu:** xoá tệp mp3 của câu đó; lần chạy sau robot tạo lại.
-- **Không tạo một câu (để người thu tay):** ghi đường dẫn tệp (cột `tep`) vào `bo.txt`, mỗi dòng một tệp.
-- **Tệp đã có không bị ghi đè**, kể cả bản thu giọng người thật đặt vào sau.
-- Cột `cach` trong `can-doc.tsv`: trống = câu thường · `van` = chữ cái, vần, đánh vần (đọc theo âm) · `truyen` = kể chuyện · `nhip` / `ca-bai` = đồng dao, vè đọc theo nhịp.
-
-## Riêng góc Ngữ pháp (25-11-2026)
-- Tệp lưu ở `audio/bai-N/` (tên tệp xem đầu `tools/tao-can-doc.js`). Sửa `data/bai-hoc.js` thì chạy lại `node tools/tao-can-doc.js`.
-- Trang bài đã có nút 🔊 Nghe (26-11-2026): nút của câu nào chỉ hiện khi tệp mp3 của câu đó đã có, nên robot đọc xong tới đâu, nút hiện tới đó, không cần sửa trang.
-- Trần 10 lượt gọi mỗi ngày (`TOI_DA_LUOT` trong `chay.txt`).
-- Robot bật từ 26-11-2026 (`.github/workflows/giong-ai.yml`, mỗi ngày 09:25 UTC).
+- **Phân giọng:** cả 941 câu là nội dung bài (tên bài, câu hỏi, thẻ Khám phá, Luyện tập, Vận dụng) → giọng nữ **Ngọc Huyền**. Lời Trâu Con (nếu thêm sau) → giọng nam **Hải Đăng**: ghi `hai-dang` cho tệp đó trong `giong.tsv`. Sau khi chạy lại `tao-can-doc.js`, thêm dòng cho câu mới vào `giong.tsv` (thiếu dòng thì robot dùng Ngọc Huyền).
+- **Robot:** `.github/workflows/giong-ai.yml` → `tools/giong_vieneu.py`, chạy trên GitHub Actions (CPU, không cần khoá API). Chạy khi sửa `chay.txt`, `can-doc.tsv`, `giong.tsv` hoặc `bo.txt`, hoặc bấm tay ở Actions → "Giọng đọc VieNeu" → Run workflow.
+- **Sổ tệp đã tạo:** `vieneu.tsv` (giọng, mã chữ, độ dài, độ to). Câu sửa chữ hoặc đổi giọng thì robot tạo lại. Tệp có sẵn mà sổ chưa ghi (bản thu người thật đặt vào sau) thì giữ nguyên.
+- **Nghe kỹ:** `vieneu-kiem-tra.tsv` liệt kê tệp quá ngắn/dài so với số tiếng hoặc nhỏ tiếng.
+- **Đọc lại một câu:** xoá dòng của tệp đó trong `vieneu.tsv` (hoặc xoá tệp), rồi chạy robot.
+- **Không tạo một câu (để người thu tay):** ghi đường dẫn tệp vào `bo.txt`, mỗi dòng một tệp.
+- **Tiến độ:** `trang-thai.md`; nhật ký: `nhat-ky.txt`.

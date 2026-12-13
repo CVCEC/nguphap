@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Danh sách câu cần đọc cho góc Ngữ pháp (giong-ai/can-doc.tsv) – dùng cho robot giọng đọc AI (tools/giong_ai.py)
+/* Danh sách câu cần đọc cho góc Ngữ pháp (giong-ai/can-doc.tsv) – dùng cho robot giọng đọc VieNeu-TTS (tools/giong_vieneu.py)
    hoặc cho người thu tay. Chạy lại sau khi sửa data/bai-hoc.js:  node tools/tao-can-doc.js
    Mỗi bài (audio/bai-N/):
      ten.mp3            "Bài N. <tên bài>."
