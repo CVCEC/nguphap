@@ -456,3 +456,22 @@ html[data-np-nn="en"] .np-kp-en-hang { display: none; }
 .np-the-chu { fill: var(--ttv-chu); font-size: 22px; }
 .np-mui { stroke: var(--ttv-goc-dam); stroke-width: 3; stroke-dasharray: 6 7; opacity: .7; }
 .np-bn .bn2d-trau { left: 0; bottom: 5%; width: 36%; }
+
+/* Banner ảnh Trâu Con (CVCEC duyệt 14-12-2026): khối .np-bn có data-ttv-banner="ngu-phap", bộ mẫu chèn
+   img.ttv-banner-anh và lớp ttv-co-banner. Ảnh ở trên (bo góc), tên góc + phụ đề + nút nằm trên thẻ trắng đè nhẹ
+   mép dưới ảnh; tranh SVG và ảnh Trâu Con nhỏ ẩn đi (vẫn hiện nếu ảnh không tải được). */
+.np-bn.ttv-co-banner { display: flex; flex-direction: column; align-items: stretch; min-height: 0; overflow: visible;
+  background: none; border: 0; border-radius: 0; }
+.np-bn.ttv-co-banner > .ttv-banner-anh { order: 0; border-radius: 28px; border: 2px solid var(--ttv-vien); box-sizing: border-box; }
+.np-bn.ttv-co-banner > .bn2d-tranh { display: none; }
+.np-bn.ttv-co-banner > .bn2d-chu {
+  order: 1; width: auto; min-width: min(420px, calc(100% - 32px)); max-width: min(760px, calc(100% - 32px));
+  margin: -40px auto 0; padding: 18px 28px 20px; text-align: center; background: var(--ttv-the); border: 0;
+  border-radius: var(--ttv-bo-goc); box-shadow: 0 6px 18px rgba(0, 48, 96, .12);
+}
+.np-bn.ttv-co-banner .bn2d-chu h1, .np-bn.ttv-co-banner .bn2d-chu .bn-phu { text-shadow: none; }
+.np-bn.ttv-co-banner .np-nut-hang { justify-content: center; }
+@media (max-width: 640px) {
+  .np-bn.ttv-co-banner > .ttv-banner-anh { border-radius: 18px; }
+  .np-bn.ttv-co-banner > .bn2d-chu { width: calc(100% - 24px); min-width: 0; max-width: none; margin-top: -20px; padding: 12px 16px 14px; border-radius: 18px; }
+}
