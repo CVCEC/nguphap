@@ -9,6 +9,8 @@
      kpK-gG.mp3         lời giải thích G của thẻ K
      ltK-hoi.mp3 / ltK-dap.mp3   câu hỏi và gợi ý đáp án Luyện tập K (1–3)
      van-dung.mp3       đề Vận dụng
+     tcT-vV-hoi.mp3     câu hỏi vòng V của trò chơi T (data/tro-choi.js; app Vietclass dùng, CVCEC duyệt 22-12-2026)
+     tcT-vV.mp3         câu của vòng đó: câu đúng của Xếp câu, câu của Chạm từ, câu của Chọn (nếu có)
    Không đọc: gợi ý cho cha mẹ & thầy cô (goiY), phần tiếng Anh.
    Trang bài có nút Nghe cho từng câu; nút chỉ hiện khi tệp đã có. Giữ tên tệp khớp với hàm nghe() trong bai.html. */
 "use strict";
@@ -16,10 +18,14 @@ var fs = require("fs"), path = require("path");
 var GOC = path.join(__dirname, "..");
 global.window = {};
 require(path.join(GOC, "data/bai-hoc.js"));
+require(path.join(GOC, "data/tro-choi.js"));
 var BAI = window.NGU_PHAP.bai;
+var TRO = window.NP_TRO_CHOI || {};
 
 var sach = function (s) { return String(s == null ? "" : s).replace(/[\t\n]+/g, " ").replace(/\s+/g, " ").trim(); };
 var cham = function (s) { s = sach(s); return s && !/[.!?…:;”"]$/.test(s) ? s + "." : s; };
+/* Nối các phần của câu Chạm từ: dấu câu dính vào chữ trước. */
+var noiCau = function (ds) { return (ds || []).map(sach).filter(Boolean).join(" ").replace(/\s+([.,!?;:…”])/g, "$1").replace(/([“])\s+/g, "$1"); };
 var dong = ["tep\tchu\tnhom\tcach"];
 function them(bai, ten, chu) { chu = sach(chu); if (chu) dong.push("audio/bai-" + bai.so + "/" + ten + ".mp3\t" + chu + "\tbai-" + bai.so + "\t"); }
 
@@ -41,6 +47,14 @@ BAI.forEach(function (b) {
     them(b, "lt" + (i + 1) + "-dap", l.dap);
   });
   them(b, "van-dung", b.vanDung);
+  ((TRO[String(b.so)] || {}).troChoi || []).forEach(function (t, i) {
+    (t.vong || []).forEach(function (v, j) {
+      var K = "tc" + (i + 1) + "-v" + (j + 1);
+      them(b, K + "-hoi", v.hoi);
+      var cau = t.loai === "xepCau" ? v.dung : t.loai === "chamTu" ? noiCau(v.cau) : v.cau;
+      them(b, K, cham(cau));
+    });
+  });
 });
 
 fs.mkdirSync(path.join(GOC, "giong-ai"), { recursive: true });
