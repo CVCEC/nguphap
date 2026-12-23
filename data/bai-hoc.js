@@ -5009,8 +5009,7 @@ window.NGU_PHAP = {
       ]
      ],
      "giai": [
-      "Trong gia đình, có em xưng “con”, có em xưng “cháu”",
-      ". Em có thể dùng cách gọi quen thuộc với ông bà mình."
+      "Trong gia đình, có em xưng “con”, có em xưng “cháu”. Em có thể dùng cách gọi quen thuộc với ông bà mình."
      ],
      "goiY": "Khám phá (4–5 phút). Dùng tranh gọi video để diễn. So sánh “Bà ơi, bà nói lại cho cháu nghe với ạ” và câu trên. Cả hai có cùng mục đích. Tôn trọng cách xưng hô vùng miền và gia đình."
     },
